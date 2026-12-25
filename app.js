@@ -1,11 +1,11 @@
 class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
-    this.state = { hasError: false, error: null };
+    this.state = { hasError: false };
   }
 
-  static getDerivedStateFromError(error) {
-    return { hasError: true, error };
+  static getDerivedStateFromError() {
+    return { hasError: true };
   }
 
   componentDidCatch(error, errorInfo) {
@@ -15,17 +15,15 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50">
-          <div className="text-center">
-            <h1 className="text-2xl font-bold text-gray-900 mb-4">Something went wrong</h1>
-            <p className="text-gray-600 mb-4">We're sorry, but something unexpected happened.</p>
-            <button
-              onClick={() => window.location.reload()}
-              className="btn btn-black"
-            >
-              Reload Page
-            </button>
-          </div>
+        <div className="fallback" role="alert">
+          <h1>This page didn’t load properly</h1>
+          <p>
+            Reload to try again. You can also reach me at{' '}
+            <a href="mailto:yogesh.chauhan.ai@gmail.com">yogesh.chauhan.ai@gmail.com</a>.
+          </p>
+          <button type="button" className="button" onClick={() => window.location.reload()}>
+            Reload page
+          </button>
         </div>
       );
     }
@@ -35,48 +33,23 @@ class ErrorBoundary extends React.Component {
 }
 
 function App() {
-  try {
-    // Initialize theme based on user preference
-    React.useEffect(() => {
-      // Check if user has a saved preference
-      const savedMode = localStorage.getItem('darkMode');
-      if (savedMode) {
-        if (savedMode === 'true') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      } else {
-        // Check system preference
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (prefersDark) {
-          document.documentElement.classList.add('dark');
-          localStorage.setItem('darkMode', 'true');
-        } else {
-          document.documentElement.classList.remove('dark');
-          localStorage.setItem('darkMode', 'false');
-        }
-      }
-    }, []);
-    
-    return (
-      <div className="min-h-screen bg-[var(--background-dark)]" data-name="portfolio-app" data-file="app.js">
-        <Header />
+  return (
+    <div data-name="portfolio-app" data-file="app.js">
+      <a className="skip-link" href="#main">Skip to content</a>
+      <Header />
+      <main id="main" tabIndex="-1">
         <Hero />
         <About />
-        <Skills />
-        <Internship />
         <Projects />
-        <Architecture />
+        <Internship />
+        <Research />
+        <Skills />
         <Credentials />
         <Contact />
-        <Footer />
-      </div>
-    );
-  } catch (error) {
-    console.error('App component error:', error);
-    return null;
-  }
+      </main>
+      <Footer />
+    </div>
+  );
 }
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

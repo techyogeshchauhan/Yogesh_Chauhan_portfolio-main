@@ -5,22 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yogesh Chauhan Resume</title>
   <style>
-    @page { size: A4; margin: 14mm; }
+    @page { size: A4; margin: 12mm 14mm; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       color: #111827;
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 10.5pt;
-      line-height: 1.42;
+      font-size: 9.8pt;
+      line-height: 1.36;
       background: #ffffff;
     }
     h1, h2, h3, p { margin: 0; }
     a { color: #1d4ed8; text-decoration: none; }
     .page { max-width: 780px; margin: 0 auto; }
+    @media screen { .page { padding: 24px 16px; } }
     .header { text-align: center; padding-bottom: 10px; border-bottom: 1.5px solid #111827; }
     .header h1 { font-size: 25pt; letter-spacing: 0.2px; }
-    .contact { margin-top: 5px; font-size: 9.2pt; color: #374151; }
+    .contact { margin-top: 5px; overflow-wrap: anywhere; font-size: 9.2pt; color: #374151; }
     .section { margin-top: 12px; }
     .section h2 {
       font-size: 12pt;
@@ -36,7 +37,8 @@
     .sub { font-weight: 700; color: #1f2937; }
     ul { margin: 4px 0 0 18px; padding: 0; }
     li { margin: 2px 0; }
-    .item { margin-bottom: 8px; }
+    .item { margin-bottom: 7px; break-inside: avoid; }
+    .section h2 { break-after: avoid; }
     .stack { font-weight: 700; }
     .skills { columns: 2; column-gap: 24px; }
     .skills p { break-inside: avoid; margin-bottom: 3px; }
@@ -47,23 +49,23 @@
     <header class="header">
       <h1>Yogesh Chauhan</h1>
       <div class="contact">
-        +91 8004116115 | yogesh.chauhan.ai@gmail.com |
-        linkedin.com/in/yogesh-chauhan-40650523b |
-        github.com/techyogeshchauhan |
-        techyogeshchauhan.github.io/Yogesh_Chauhan_portfolio/
+        <a href="tel:+917983124911">+91 7983124911</a> |
+        <a href="mailto:yogesh.chauhan.ai@gmail.com">yogesh.chauhan.ai@gmail.com</a> |
+        <a href="https://linkedin.com/in/yogesh-chauhan-40650523b/">linkedin.com/in/yogesh-chauhan-40650523b</a> |
+        <a href="https://github.com/techyogeshchauhan">github.com/techyogeshchauhan</a>
       </div>
     </header>
 
     <section class="section">
       <h2>Summary</h2>
-      <p>Data Science MCA student with hands-on experience in AI/ML, GenAI, Computer Vision, RAG, and full-stack development. Proven delivery through internships, hackathon wins, and deployed projects including Azure AI support automation, YOLOv8 inspection, and a live P2P energy trading platform.</p>
+      <p>Results-driven Computer Science professional skilled in AI/ML, LLMs, Generative AI, Computer Vision, and Full-Stack AI Development. Experienced in building practical AI solutions and interested in AI research, trustworthy AI, and intelligent applications. Seeking to contribute to innovative AI projects and research while preparing for a future PhD in AI/ML.</p>
     </section>
 
     <section class="section">
       <h2>Education</h2>
       <div class="item">
-        <div class="row"><p class="title">Master of Computer Application, Data Science</p><p class="meta">Jul 2024 - Present</p></div>
-        <p>Dev Sanskriti Vishwavidyalaya, Haridwar, Uttarakhand | SGPA Sem 3: 8.36</p>
+        <div class="row"><p class="title">Master of Computer Application (Data Science)</p><p class="meta">Jul 2024 - Jun 2026</p></div>
+        <p>Dev Sanskriti Vishwavidyalaya, Haridwar, Uttarakhand | Cumulative GPA: 8.85</p>
       </div>
       <div class="item">
         <div class="row"><p class="title">Bachelor of Science, Information Technology</p><p class="meta">Jul 2020 - Jun 2023</p></div>
@@ -74,74 +76,84 @@
     <section class="section">
       <h2>Experience</h2>
       <div class="item">
-        <div class="row"><p class="title">Dot Net Tricks Innovation Pvt. Ltd.</p><p class="meta">Jun 2025 - Aug 2025</p></div>
-        <p class="sub">Data Science Intern</p>
+        <div class="row"><p class="title">Haridwar University, Roorkee, Uttarakhand</p><p class="meta">Jul 2026 - Present</p></div>
+        <p><span class="sub">Lecturer, Computer Science &amp; Engineering</span></p>
         <ul>
-          <li>Developed a GenAI support chatbot using Azure AI to automate customer queries for the company website.</li>
-          <li>Built real-time query automation integrated with live website support workflows using Python and FastAPI.</li>
+          <li>Deliver undergraduate lectures and coding labs in AI, Machine Learning, Data Science, Python, and DBMS.</li>
+          <li>Design course materials and lab exercises aligned with NEP 2020 and outcome-based education (OBE).</li>
+          <li>Mentor B.Tech. students on capstone AI projects and research-oriented problem solving.</li>
         </ul>
+        <p><span class="stack">Technologies:</span> Python, Machine Learning, AI Tools, C++, Java</p>
+      </div>
+      <div class="item">
+        <div class="row"><p class="title">Assetplus Consulting, Noida (Remote)</p><p class="meta">Feb 2026 - Jul 2026</p></div>
+        <p><span class="sub">Software Developer Intern</span> | Full Time</p>
+        <ul>
+          <li>Worked on GIS mapping, power outage analytics, and peer-to-peer energy trading platforms.</li>
+          <li>Contributed to APC GIS Portal documentation and smart meter data analytics.</li>
+          <li>Analyzed system workflows for the GESCOM P2P Energy Trading Platform.</li>
+        </ul>
+        <p><span class="stack">Technologies:</span> Python, Flask, PHP, MySQL, JavaScript, GIS</p>
+      </div>
+      <div class="item">
+        <div class="row"><p class="title">Dot Net Tricks Innovation Pvt. Ltd.</p><p class="meta">Jun 2025 - Aug 2025</p></div>
+        <p><span class="sub">Data Science Intern</span> | Remote</p>
+        <ul>
+          <li>Developed an Azure AI-based support chatbot for customer query automation.</li>
+          <li>Built a real-time support system using Python and FastAPI.</li>
+        </ul>
+        <p><span class="stack">Technologies:</span> Python, FastAPI, Azure AI, Generative AI</p>
       </div>
       <div class="item">
         <div class="row"><p class="title">Assetplus Consulting Pvt. Ltd.</p><p class="meta">Apr 2025 - May 2025</p></div>
-        <p class="sub">Data Science Intern</p>
+        <p><span class="sub">Data Science Intern</span> | Full Time Remote</p>
         <ul>
-          <li>Built a YOLOv8 detection system for electrical meter terminal seals achieving 97% accuracy.</li>
-          <li>Validated model behavior under real-world field conditions using OpenCV and deep learning workflows.</li>
+          <li>Developed a YOLOv8-based meter seal detection model achieving <strong>97% accuracy</strong>.</li>
+          <li>Deployed and validated the model using OpenCV and deep learning techniques.</li>
         </ul>
+        <p><span class="stack">Technologies:</span> Python, YOLOv8, OpenCV, Deep Learning</p>
       </div>
       <div class="item">
-        <div class="row"><p class="title">Centre for Artificial Intelligence and Research</p><p class="meta">Nov 2024 - Dec 2024</p></div>
-        <p class="sub">AI Intern</p>
+        <div class="row"><p class="title">Centre for Artificial Intelligence and Research (CAIR), DSVV</p><p class="meta">Nov 2024 - Dec 2024</p></div>
+        <p><span class="sub">Research Intern</span> | Full Time</p>
         <ul>
-          <li>Built a multimodal RAG chat system combining vision and text for contextual responses.</li>
-          <li>Implemented a no-audio lip reading model using CNNs inspired by Auto-AVSR.</li>
+          <li>Conducted AI research and practical teaching sessions.</li>
+          <li>Developed a Multimodal RAG Chat System and a CNN-based Lip Reading model.</li>
         </ul>
-      </div>
-      <div class="item">
-        <div class="row"><p class="title">Cognifyz Technologies</p><p class="meta">Jan 2024 - Feb 2024</p></div>
-        <p class="sub">Data Science Intern</p>
-        <ul>
-          <li>Supported data-driven projects through data processing, analysis, and project execution tasks.</li>
-        </ul>
-      </div>
-      <div class="item">
-        <div class="row"><p class="title">Campus Activewear Limited</p><p class="meta">Jul 2023 - Jun 2024</p></div>
-        <p class="sub">ERP Executive, Production</p>
-        <ul>
-          <li>Managed ERP operations for production and dispatch processes with accurate data handling and reporting.</li>
-        </ul>
+        <p><span class="stack">Technologies:</span> Python, LangChain, LLMs, RAG, CNN</p>
       </div>
     </section>
 
     <section class="section">
       <h2>Key Projects</h2>
       <div class="item">
-        <p class="title">P2P Energy Trading Platform, Solar Suvidha</p>
+        <p class="title">P2P Energy Trading Platform (Solar Suvidha) <a href="https://solar-suvidha.in/p2p/frontend/login.php">[Live]</a></p>
         <ul>
-          <li>Built a live peer-to-peer solar energy trading platform with smart matching, token verification, and automated settlement-ready workflows.</li>
-          <li>Designed 25+ REST APIs, priority scoring engine, responsive dashboards, and blockchain-ready architecture.</li>
-          <li><span class="stack">Tech:</span> PHP, MySQL, Bootstrap, jQuery, REST APIs</li>
+          <li>Peer-to-peer solar energy trading platform with smart buyer-seller matching, token verification, and automated settlement.</li>
+          <li>Designed REST APIs with blockchain-ready architecture; built priority scoring engine and responsive dashboards.</li>
+          <li><span class="stack">Tech stack:</span> PHP, MySQL, Bootstrap, REST APIs</li>
         </ul>
       </div>
       <div class="item">
-        <p class="title">Support Chatbot, Dot Net Tricks</p>
+        <p class="title">Support Chatbot, Dot Net Tricks (Azure AI) <a href="https://schlorhat-ai-support-front.onrender.com/">[Live]</a></p>
         <ul>
-          <li>Built a real-time customer support chatbot using Azure AI and Azure OpenAI with FastAPI and React workflows.</li>
-          <li><span class="stack">Tech:</span> Azure AI Studio, Azure OpenAI, Python, FastAPI, React</li>
+          <li>Real-time customer support chatbot integrated with live website support workflows using Azure OpenAI.</li>
+          <li>Implemented FAQ automation and query resolution pipeline reducing manual support load.</li>
+          <li><span class="stack">Tech stack:</span> Azure AI Studio, Azure OpenAI, Python, FastAPI, React.js</li>
         </ul>
       </div>
       <div class="item">
-        <p class="title">Multimodal RAG Chatbot</p>
+        <p class="title">Multi-Modal RAG Chatbot</p>
         <ul>
-          <li>Developed a text and image aware RAG chatbot using FAISS vector search and document-grounded response generation.</li>
-          <li><span class="stack">Tech:</span> Python, Flask, LangChain, MongoDB, Gemini API, FAISS</li>
+          <li>Built a RAG chatbot integrating text + image understanding for contextual query handling using FAISS vector search.</li>
+          <li><span class="stack">Tech stack:</span> Python, Flask, LangChain, MongoDB, Gemini API, FAISS</li>
         </ul>
       </div>
       <div class="item">
-        <p class="title">Uttarakhand GenAI Tourism Guide</p>
+        <p class="title">Uttarakhand GenAI Tourism Guide | Vision + Voice + GenAI</p>
         <ul>
-          <li>Created a multilingual AI tourism guide with voice, vision, landmark recognition, itinerary generation, and regional language support.</li>
-          <li><span class="stack">Tech:</span> Flask, React, OpenCV, Speech AI, Gemini/OpenAI APIs</li>
+          <li>Multilingual AI tourism guide with voice + vision features for landmark recognition, itinerary generation, and regional language support (Hindi, Garhwali, Kumaoni, English).</li>
+          <li><span class="stack">Tech stack:</span> Flask, React, OpenCV, Speech AI</li>
         </ul>
       </div>
     </section>
@@ -149,23 +161,44 @@
     <section class="section">
       <h2>Technical Skills</h2>
       <div class="skills">
-        <p><strong>Languages:</strong> Python</p>
-        <p><strong>Web:</strong> React JS/TS, Flask, Django, Node.js, Tailwind CSS, FastAPI</p>
-        <p><strong>AI/ML:</strong> NLP, LLMs, RAG, Supervised Learning, Reinforcement Learning, Computer Vision, GenAI</p>
-        <p><strong>Libraries:</strong> NumPy, Pandas, SciPy, TensorFlow, PyTorch, CUDA, LangChain</p>
-        <p><strong>Databases:</strong> MySQL, MongoDB, Redis, FAISS</p>
-        <p><strong>Visualization:</strong> Tableau, Matplotlib, Seaborn, Power BI</p>
-        <p><strong>Cloud/DevOps:</strong> AWS Cloud, Azure AI, Git, Docker basics</p>
-        <p><strong>Specialized:</strong> ERP handling, prompt engineering, Excel automation</p>
+        <p><strong>Programming Languages:</strong> Python</p>
+        <p><strong>Web Development:</strong> Flask, Django</p>
+        <p><strong>AI/ML:</strong> NLP, LLM/Local LLM, RAG, Supervised Learning, Computer Vision</p>
+        <p><strong>Libraries &amp; Frameworks:</strong> NumPy, Pandas, SciPy, PyTorch, LangChain, Hugging Face</p>
+        <p><strong>Databases:</strong> MySQL, MongoDB, Qdrant DB</p>
+        <p><strong>Data Visualization:</strong> Tableau, Matplotlib</p>
+        <p><strong>Cloud &amp; DevOps:</strong> AWS Cloud, Azure AI, Git/GitHub, Docker</p>
+        <p><strong>Operating System:</strong> Windows, Linux</p>
       </div>
     </section>
 
     <section class="section">
-      <h2>Achievements and Certifications</h2>
+      <h2>Achievements</h2>
       <ul>
-        <li>1st Place, University Level Hackathon: Led a 4-member team to build AlumniSync for AI Impact Summit 2026 Pre-Summit Event.</li>
-        <li>Top 75, State Level Emerging Technology Hackathon: Selected for an AI tourism solution using Voice AI, Computer Vision, and GenAI.</li>
-        <li>AWS Academy Data Engineering, AWS Educate Machine Learning Foundations, Google Data Analytics Foundations, RAG App Development, NLP, Tableau, Cybersecurity, CCC NIELIT.</li>
+        <li><strong>1st Place, AI Impact Summit 2026, Pre-Summit Event (Team Leader).</strong> Secured 1st position at the university-level hackathon, Dev Sanskriti Vishwavidyalaya. Led a 4-member team to build <strong>AlumniSync</strong>, an AI-enabled alumni scheduling and engagement platform.</li>
+        <li><strong>Top 75, State Level Emerging Technology Hackathon (Uttarakhand).</strong> Selected among Top 75 teams at the 1st Emerging Technology Hackathon by Dept. of IT, Govt. of Uttarakhand &amp; UPES Dehradun. Pitched an AI solution for Uttarakhand Tourism integrating Voice AI, Computer Vision, and Generative AI.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Publications</h2>
+      <ul>
+        <li>&ldquo;The Science of Mantra Chanting,&rdquo; <em>International Journal of Innovative Research in Technology (IJIRT)</em>, ISSN: 2349-6002, 2026. <a href="https://ijirt.org/publishedpaper/IJIRT204584_PAPER.pdf">Read the paper</a></li>
+        <li><strong>To be published:</strong> &ldquo;Vedantic Perspectives on Human-Technology Interaction: Towards a Spiritual Framework for Digital Life,&rdquo; <em>Dev Sanskriti Interdisciplinary International Journal (DSIIJ)</em>, ISSN: 2279-0578, Dev Sanskriti Vishwavidyalaya, 2026</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Certifications</h2>
+      <ul>
+        <li><a href="https://www.credly.com/earner/earned/badge/f2eea86b-aa0a-4743-b207-8724225bbdac">AWS Academy Graduate, AWS Academy Data Engineering</a>, Feb 2025</li>
+        <li><a href="https://www.credly.com/earner/earned/badge/3116cfbb-2153-4191-9591-d42609ac3616">AWS Educate Machine Learning Foundations</a>, Feb 2025</li>
+        <li><a href="https://drive.google.com/file/d/1cFHlsrLPr25PgJ5GCf_3n09szd28iw9C/view?usp=drive_link">Foundations: Data, Data, Everywhere, Google (Coursera)</a>, Jan 2025</li>
+        <li><a href="https://drive.google.com/file/d/172tho8ytMStsSssCmr1_wNF371N77139/view?usp=drive_link">RAG App Development with LangChain and Streamlit, Analytics Vidhya</a></li>
+        <li><a href="https://drive.google.com/file/d/1dr2F49n5ESrl4CK9Vl6hB17eLvCsvcPR/view?usp=drive_link">Introduction to NLP, Analytics Vidhya</a></li>
+        <li><a href="https://drive.google.com/file/d/1bOrj7pRDOkp13vxO6hEWtl0SQ50w5TJQ/view?usp=drive_link">Introduction to Tableau, Simplilearn SkillUp</a></li>
+        <li><a href="https://drive.google.com/file/d/1R1swEYB2k99UrjqhTdOSbWEImka7DEqC/view?usp=drive_link">Cybersecurity, Skill India, Tech Mahindra Foundation</a></li>
+        <li><a href="https://drive.google.com/file/d/1LF6lHngJrJQLFm0DwZ95oY3a57bHX8Ul/view?usp=drive_link">CCC NIELIT (Course on Computer Concepts)</a></li>
       </ul>
     </section>
   </main>
