@@ -4,56 +4,153 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yogesh Chauhan Resume</title>
+  <meta name="description" content="Résumé of Yogesh Chauhan, computer science lecturer and AI developer in Uttarakhand, India.">
+  <link rel="icon" href="trickle/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..800&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
   <style>
-    @page { size: A4; margin: 12mm 14mm; }
+    /* Colours and type match styles.css. The page prints on two sides of A4. */
+    :root {
+      --backdrop: #122722;
+      --marigold: #e8b04a;
+      --ink: #12231f;
+      --ink-soft: #465c55;
+      --line: #c3d2cc;
+      --link: #17594a;
+      --display: "Red Hat Display", "Segoe UI", system-ui, sans-serif;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      color: #111827;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 9.8pt;
-      line-height: 1.36;
-      background: #ffffff;
+      background: #e4ede9;
+      color: var(--ink);
+      font-family: "Red Hat Text", "Segoe UI", system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.55;
     }
-    h1, h2, h3, p { margin: 0; }
-    a { color: #1d4ed8; text-decoration: none; }
-    .page { max-width: 780px; margin: 0 auto; }
-    @media screen { .page { padding: 24px 16px; } }
-    .header { text-align: center; padding-bottom: 10px; border-bottom: 1.5px solid #111827; }
-    .header h1 { font-size: 25pt; letter-spacing: 0.2px; }
-    .contact { margin-top: 5px; overflow-wrap: anywhere; font-size: 9.2pt; color: #374151; }
-    .section { margin-top: 12px; }
-    .section h2 {
-      font-size: 12pt;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding-bottom: 3px;
-      border-bottom: 1px solid #9ca3af;
-      margin-bottom: 6px;
+    h1, h2, p, ul { margin: 0; }
+    h1, h2, .title { font-family: var(--display); font-weight: 700; }
+    a { color: var(--link); text-underline-offset: 0.2em; }
+    :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.25rem 1.5rem;
+      max-width: 62rem;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      font-weight: 600;
     }
-    .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-    .title { font-weight: 700; }
-    .meta { color: #4b5563; white-space: nowrap; font-size: 9.2pt; }
-    .sub { font-weight: 700; color: #1f2937; }
-    ul { margin: 4px 0 0 18px; padding: 0; }
-    li { margin: 2px 0; }
-    .item { margin-bottom: 7px; break-inside: avoid; }
-    .section h2 { break-after: avoid; }
-    .stack { font-weight: 700; }
-    .skills { columns: 2; column-gap: 24px; }
-    .skills p { break-inside: avoid; margin-bottom: 3px; }
+    .toolbar a { padding-block: 0.625rem; }
+
+    .page { max-width: 62rem; margin: 0 auto 4rem; background: #fff; }
+    .header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 13rem;
+      gap: 2rem;
+      align-items: end;
+      overflow: hidden;
+      padding: 0 3rem;
+      background: var(--backdrop);
+      color: #eef5f2;
+    }
+    .header-text { align-self: center; padding-block: 2.5rem; }
+    .header h1 { font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+    .header img {
+      display: block;
+      width: 100%;
+      height: auto;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+    }
+    .contact { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1.25rem; overflow-wrap: anywhere; }
+    .contact a { color: inherit; text-decoration-color: var(--marigold); }
+    .header :focus-visible { outline-color: var(--marigold); }
+
+    .section { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 2rem; margin: 0 3rem; padding-block: 2rem; }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section h2 { grid-row: 1 / span 20; font-size: 1.25rem; line-height: 1.25; break-after: avoid; }
+    .section h2::after { content: ""; display: block; width: 2.5rem; height: 3px; margin-top: 0.5rem; background: var(--marigold); }
+    .section > :not(h2) { grid-column: 2; }
+    .item + .item { margin-top: 1.5rem; }
+    .item { break-inside: avoid; }
+    .row { display: flex; justify-content: space-between; gap: 0.75rem; align-items: baseline; }
+    .title { font-size: 1.125rem; line-height: 1.35; }
+    .meta { color: var(--ink-soft); white-space: nowrap; }
+    .sub, .stack { font-weight: 600; }
+    ul { padding-left: 1.125rem; }
+    li { margin: 0.25rem 0; }
+    li::marker { color: var(--ink-soft); }
+    .skills p + p { margin-top: 0.375rem; }
+
+    @media (max-width: 44rem) {
+      .header { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 1.25rem; }
+      .header img { order: -1; width: 11rem; margin: 1.25rem auto 0; }
+      .header-text { padding-block: 1.25rem 2rem; }
+      .section { grid-template-columns: minmax(0, 1fr); margin: 0 1.25rem; }
+      .section h2 { grid-row: auto; margin-bottom: 1rem; }
+      .section > :not(h2) { grid-column: 1; }
+      .row { flex-wrap: wrap; gap: 0 0.75rem; }
+    }
+
+    /* The photo comes up out of the backdrop. The rule under each heading is
+       drawn as the section scrolls in, in browsers that support it. */
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .header img { animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
+      @supports (animation-timeline: view()) {
+        .section h2::after {
+          transform-origin: left;
+          animation: draw linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 25%;
+        }
+        @keyframes draw { from { transform: scaleX(0); } }
+      }
+    }
+
+    @page { size: A4; margin: 11mm 14mm; }
+    @media print {
+      body { background: none; font-size: 9pt; line-height: 1.34; }
+      .toolbar { display: none; }
+      .page { max-width: none; margin: 0; }
+      .header { grid-template-columns: minmax(0, 1fr) 22mm; gap: 6mm; align-items: center; padding: 0 0 3mm; border-bottom: 1.5pt solid var(--marigold); background: none; color: var(--ink); }
+      .header-text { padding: 0; }
+      .header h1 { font-size: 25pt; }
+      .header img { aspect-ratio: 1; object-fit: cover; object-position: 50% 12%; border-radius: 2pt; -webkit-mask-image: none; mask-image: none; }
+      .contact { margin-top: 2mm; gap: 0.5mm 4mm; }
+      .contact a, .section a { text-decoration: none; }
+      .section { grid-template-columns: 27mm minmax(0, 1fr); gap: 0 4mm; margin: 0; padding-block: 2.4mm; }
+      .section h2 { font-size: 11pt; }
+      .section h2::after { width: 8mm; height: 1.5pt; margin-top: 1mm; }
+      .title { font-size: 10pt; }
+      .item + .item { margin-top: 1.8mm; }
+      li { margin: 0.3mm 0; }
+      ul { padding-left: 4mm; }
+      .skills p + p { margin-top: 0.5mm; }
+    }
   </style>
 </head>
 <body>
+  <nav class="toolbar" aria-label="Résumé">
+    <a href="./">Back to the portfolio</a>
+    <a href="trickle/assets/Yogesh_Chauhan_Resume.pdf" download="Yogesh_Chauhan_Resume.pdf">Download the PDF</a>
+  </nav>
   <main class="page">
     <header class="header">
-      <h1>Yogesh Chauhan</h1>
-      <div class="contact">
-        <a href="tel:+917983124911">+91 7983124911</a> |
-        <a href="mailto:yogesh.chauhan.ai@gmail.com">yogesh.chauhan.ai@gmail.com</a> |
-        <a href="https://linkedin.com/in/yogesh-chauhan-40650523b/">linkedin.com/in/yogesh-chauhan-40650523b</a> |
-        <a href="https://github.com/techyogeshchauhan">github.com/techyogeshchauhan</a>
+      <div class="header-text">
+        <h1>Yogesh Chauhan</h1>
+        <div class="contact">
+          <a href="tel:+917983124911">+91 7983124911</a>
+          <a href="mailto:yogesh.chauhan.ai@gmail.com">yogesh.chauhan.ai@gmail.com</a>
+          <a href="https://linkedin.com/in/yogesh-chauhan-40650523b/">linkedin.com/in/yogesh-chauhan-40650523b</a>
+          <a href="https://github.com/techyogeshchauhan">github.com/techyogeshchauhan</a>
+        </div>
       </div>
+      <img src="trickle/assets/portrait.webp" width="900" height="1112" alt="Portrait of Yogesh Chauhan">
     </header>
 
     <section class="section">

@@ -137,9 +137,9 @@ function Internship() {
           <ol>
             {timelineItems.map((item) => (
               <li key={item.start} className="timeline-item">
-                <div className="timeline-track" aria-hidden="true">
+                <Reveal className="timeline-track" aria-hidden="true">
                   <span className={`timeline-bar is-${item.kind}`} style={barStyle(item)}></span>
-                </div>
+                </Reveal>
                 <div className="timeline-text">
                   <h3>{item.title}</h3>
                   <p className="timeline-place">{item.place}, {item.period}</p>
@@ -154,6 +154,7 @@ function Internship() {
             ))}
           </ol>
         </div>
+        <p className="project-links timeline-more"><a href="resume.html">Read the full résumé</a></p>
       </div>
     </section>
   );

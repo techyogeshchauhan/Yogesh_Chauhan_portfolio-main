@@ -21,6 +21,12 @@ const leadProject = {
 const featuredProjects = [
   {
     title: 'Solar Suvidha energy trading',
+    image: {
+      src: 'trickle/assets/scene-solar.webp',
+      width: 1152,
+      height: 864,
+      alt: 'Rooftop solar panels above a hillside town in golden evening light, AI-generated'
+    },
     body: [
       'People who produce solar energy and people who want to buy it need an open way to find, verify and settle a trade. This live peer-to-peer platform matches them, verifies trades with tokens and tracks everything on dashboards.',
       <>
@@ -41,6 +47,12 @@ const featuredProjects = [
   },
   {
     title: 'Dot Net Tricks support chatbot',
+    image: {
+      src: 'trickle/assets/scene-support.webp',
+      width: 1024,
+      height: 768,
+      alt: 'Headset in front of a laptop and two potted plants on a wooden desk, AI-generated'
+    },
     body: [
       'Website visitors needed faster answers without adding to the support team’s load. This chatbot answers common questions in real time and passes on the ones that need a person.',
       'I designed the conversation workflow, the backend APIs, the response pipeline and the link to live support.'
@@ -57,6 +69,12 @@ const featuredProjects = [
   },
   {
     title: 'Multimodal RAG chatbot',
+    image: {
+      src: 'trickle/assets/scene-rag.webp',
+      width: 1024,
+      height: 768,
+      alt: 'Stacks of paper and landscape photographs sorted on a dark table with two magnifying glasses, AI-generated'
+    },
     body: [
       'Chatbots lose context when a question spans documents and images. This one reads both, retrieves the closest matches and answers from what it found.',
       'I implemented the retrieval, backend integration, prompt orchestration and response grounding.'
@@ -77,6 +95,12 @@ const moreProjects = [
   {
     title: 'MindCare AI',
     summary: 'Depression detection from audio, video and text',
+    image: {
+      src: 'trickle/assets/art-mindcare.svg',
+      width: 1280,
+      height: 720,
+      alt: 'Illustration of three signals, for audio, video and text, meeting in one model'
+    },
     body: [
       'Signs of depression show up in facial expression, tone of voice and wording at the same time. MindCare AI combines all three in an ensemble classifier trained on the DAIC-WOZ dataset.',
       'I led model development, dataset integration and the Flask backend.'
@@ -93,6 +117,12 @@ const moreProjects = [
   {
     title: 'Uttarakhand tourism guide',
     summary: 'Voice and vision travel help in Hindi, Garhwali, Kumaoni and English',
+    image: {
+      src: 'trickle/assets/scene-tourism.webp',
+      width: 1152,
+      height: 864,
+      alt: 'Stone hill temple above a misty valley with snow peaks behind it, AI-generated'
+    },
     body: [
       'Visitors need local guidance in a language they speak. This prototype recognises landmarks, takes spoken questions and plans an itinerary. It reached the top 75 in a state-level hackathon.',
       'I built the solution concept, the computer vision flow, the voice interaction and the pitch prototype.'
@@ -109,6 +139,12 @@ const moreProjects = [
   {
     title: 'Lip reading without audio',
     summary: 'Speech recognition from lip movement alone',
+    image: {
+      src: 'trickle/assets/art-lipreading.svg',
+      width: 1200,
+      height: 800,
+      alt: 'Illustration of a mouth outlined with tracked points inside a detection box, over a flat sound wave'
+    },
     body: [
       'Speech recognition fails where there is noise or no sound at all. This research prototype predicts text from video of the mouth, using a CNN and temporal modelling inspired by Auto-AVSR.',
       'I explored the model architecture, preprocessing and inference workflow.'
@@ -149,6 +185,12 @@ const moreProjects = [
   {
     title: 'Crop recommendation',
     summary: 'Suitable crops from soil and weather data',
+    image: {
+      src: 'trickle/assets/scene-crop.webp',
+      width: 1024,
+      height: 683,
+      alt: 'Green terraced fields and yellow mustard flowers above dark tilled soil, AI-generated'
+    },
     body: [
       'Farmers need crop choices backed by local conditions. This model recommends a crop from soil and climate measurements.',
       'I handled preprocessing, training, evaluation and the recommendation logic.'
@@ -187,7 +229,53 @@ function ProjectLink({ project }) {
   );
 }
 
+// Details for the smaller projects. A native dialog keeps focus inside, closes on
+// Escape and returns focus to the tile that opened it.
+function ProjectDialog({ project, onClose }) {
+  const ref = React.useRef(null);
+
+  React.useEffect(() => {
+    if (project) ref.current.showModal();
+  }, [project]);
+
+  const closeOnBackdrop = (event) => {
+    if (event.target === ref.current) ref.current.close();
+  };
+
+  return (
+    <dialog
+      ref={ref}
+      className="project-dialog"
+      aria-labelledby="project-dialog-title"
+      onClose={onClose}
+      onClick={closeOnBackdrop}
+    >
+      {project && (
+        <div className="project-dialog-inner">
+          <button
+            type="button"
+            className="icon-button dialog-close"
+            aria-label="Close project details"
+            onClick={() => ref.current.close()}
+          >
+            <Icon name="close" />
+          </button>
+          <img {...project.image} />
+          <div className="dialog-text">
+            <h3 id="project-dialog-title">{project.title}</h3>
+            <ProjectBody project={project} />
+            {project.link && <ProjectLink project={project} />}
+            <Pipeline steps={project.steps} label={project.title} />
+          </div>
+        </div>
+      )}
+    </dialog>
+  );
+}
+
 function Projects() {
+  const [openProject, setOpenProject] = React.useState(null);
+
   return (
     <section id="work" className="section section-panel" data-name="projects" data-file="components/Projects.js">
       <div className="wrap">
@@ -197,18 +285,15 @@ function Projects() {
         </div>
 
         <article className="project project-lead">
-          <figure>
-            <img
-              src="trickle/assets/meter-seal-detection.webp"
-              width="840"
-              height="1120"
-              loading="lazy"
-              alt="An electricity meter in the field, with green detection boxes around the seals on its left and right sides"
-            />
-            <figcaption>
-              Detection output on a field photo. Each green box marks a seal and its confidence score.
-            </figcaption>
-          </figure>
+          <Picture
+            image={{
+              src: 'trickle/assets/meter-seal-detection.webp',
+              width: 840,
+              height: 1120,
+              alt: 'An electricity meter in the field, with green detection boxes around the seals on its left and right sides'
+            }}
+            caption="Detection output on a field photo. Each green box marks a seal and its confidence score."
+          />
           <div className="project-text">
             <h3>{leadProject.title}</h3>
             <ProjectBody project={leadProject} />
@@ -218,12 +303,11 @@ function Projects() {
 
         {featuredProjects.map((project) => (
           <article key={project.title} className="project project-row">
+            <Picture image={project.image} />
             <div className="project-text">
-              <div>
-                <h3>{project.title}</h3>
-                <ProjectLink project={project} />
-              </div>
+              <h3>{project.title}</h3>
               <ProjectBody project={project} />
+              <ProjectLink project={project} />
             </div>
             <Pipeline steps={project.steps} label={project.title} />
           </article>
@@ -231,34 +315,25 @@ function Projects() {
 
         <div className="more-projects">
           <h3>More projects</h3>
-          {moreProjects.map((project) => (
-            <details key={project.title}>
-              <summary>
-                <h4>{project.title}</h4>
+          <ul className="tiles">
+            {moreProjects.map((project) => (
+              <li key={project.title} className="tile">
+                <Picture image={project.image} />
+                <h4>
+                  <button type="button" aria-haspopup="dialog" onClick={() => setOpenProject(project)}>
+                    {project.title}
+                  </button>
+                </h4>
                 <p>{project.summary}</p>
-                <Icon name="chevron" />
-              </summary>
-              <div className="more-detail">
-                <div className="more-detail-text">
-                  {project.image && (
-                    <figure>
-                      <img {...project.image} loading="lazy" />
-                    </figure>
-                  )}
-                  <div className="more-detail-body">
-                    <ProjectBody project={project} />
-                    {project.link && <ProjectLink project={project} />}
-                  </div>
-                </div>
-                <Pipeline steps={project.steps} label={project.title} />
-              </div>
-            </details>
-          ))}
+              </li>
+            ))}
+          </ul>
           <p className="project-links more-footer">
             <ExternalLink href="https://github.com/techyogeshchauhan">See all my code on GitHub</ExternalLink>
           </p>
         </div>
       </div>
+      <ProjectDialog project={openProject} onClose={() => setOpenProject(null)} />
     </section>
   );
 }

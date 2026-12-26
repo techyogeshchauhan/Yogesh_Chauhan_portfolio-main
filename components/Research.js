@@ -30,6 +30,15 @@ function Research() {
         <div className="section-head">
           <h2>Research and teaching</h2>
         </div>
+        <Picture
+          className="research-picture"
+          image={{
+            src: 'trickle/assets/scene-lecture.webp',
+            width: 1344,
+            height: 896,
+            alt: 'Sunlit lecture room with rows of wooden desks facing a green chalkboard, AI-generated'
+          }}
+        />
         <div className="research">
           <div>
             <h3>Papers</h3>

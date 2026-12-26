@@ -24,13 +24,23 @@ function Hero() {
             </a>
           </div>
         </div>
-        <img
-          className="hero-portrait"
-          src="trickle/assets/portrait.webp"
-          width="900"
-          height="1112"
-          alt="Portrait of Yogesh Chauhan"
-        />
+        <div className="hero-figure">
+          <img
+            className="hero-portrait"
+            src="trickle/assets/portrait.webp"
+            width="900"
+            height="1112"
+            alt="Portrait of Yogesh Chauhan"
+          />
+          {/* A detection box drawn around the face, like the ones in the work below */}
+          <div className="detect" aria-hidden="true">
+            <span className="detect-tag">
+              <span>Researcher</span>
+              <span>Lecturer</span>
+              <span>AI developer</span>
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );

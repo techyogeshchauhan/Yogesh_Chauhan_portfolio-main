@@ -8,7 +8,10 @@ function Footer() {
   return (
     <footer className="site-footer on-backdrop" data-name="footer" data-file="components/Footer.js">
       <div className="wrap">
-        <p>© {new Date().getFullYear()} Yogesh Chauhan</p>
+        <p>
+          © {new Date().getFullYear()} Yogesh Chauhan. Some pictures here are AI-generated scenes,
+          not photos of the projects.
+        </p>
         <ul>
           {profileLinks.map((link) => (
             <li key={link.label}>
