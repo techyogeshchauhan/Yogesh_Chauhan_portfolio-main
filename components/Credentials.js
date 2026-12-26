@@ -24,46 +24,30 @@ const certificates = [
 
 function Credentials() {
   return (
-    <section id="credentials" className="section section-panel" data-name="credentials" data-file="components/Credentials.js">
-      <div className="wrap">
-        <div className="section-head">
-          <h2>Awards and certificates</h2>
-        </div>
-        <div className="credentials">
-          <div>
-            <h3>Hackathons</h3>
-            <ul className="awards">
-              {awards.map((award) => (
-                <li key={award.title}>
-                  <h4>{award.title}</h4>
-                  <p>{award.desc}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3>Certificates</h3>
-            <ul className="certificates">
-              {certificates.map((certificate) => (
-                <li key={certificate.name}>
-                  <span>
-                    {certificate.url ? (
-                      <a href={certificate.url} target="_blank" rel="noopener noreferrer">
-                        {certificate.name}
-                        <span className="visually-hidden"> (opens in a new tab)</span>
-                      </a>
-                    ) : (
-                      certificate.name
-                    )}
-                  </span>
-                  <span>{certificate.source}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
+    <section id="credentials" data-name="credentials" data-file="components/Credentials.js">
+      <h2>Awards and certificates</h2>
+      <ul className="entries">
+        {awards.map((award) => (
+          <li key={award.title}>
+            <h3>{award.title}</h3>
+            <p>{award.desc}</p>
+          </li>
+        ))}
+      </ul>
+      <Fold title={`All ${certificates.length} certificates`}>
+        <ul className="bullets">
+          {certificates.map((certificate) => (
+            <li key={certificate.name}>
+              {certificate.url ? (
+                <ExternalLink href={certificate.url}>{certificate.name}</ExternalLink>
+              ) : (
+                certificate.name
+              )}
+              <span className="soft">, {certificate.source}</span>
+            </li>
+          ))}
+        </ul>
+      </Fold>
     </section>
   );
 }

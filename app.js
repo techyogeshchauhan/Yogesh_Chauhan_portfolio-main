@@ -34,15 +34,18 @@ class ErrorBoundary extends React.Component {
 
 function App() {
   return (
-    <div data-name="portfolio-app" data-file="app.js">
+    <div className="page" data-name="portfolio-app" data-file="app.js">
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
+      <Sidebar />
       <main id="main" tabIndex="-1">
-        <Hero />
-        <About />
+        <Intro />
+        <Interests />
         <Projects />
-        <Internship />
         <Research />
+        <Internship />
+        <Education />
+        <Teaching />
         <Skills />
         <Credentials />
         <Contact />

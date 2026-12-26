@@ -9,7 +9,7 @@
     <meta name="description"
         content="Yogesh Chauhan builds computer vision, RAG and GenAI systems and lectures in computer science at Haridwar University. Projects, research, experience and contact.">
     <meta name="author" content="Yogesh Chauhan">
-    <meta name="theme-color" content="#122722">
+    <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://techyogeshchauhan.vercel.app/">
 
     <!-- Link previews -->
@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://techyogeshchauhan.vercel.app/">
     <meta property="og:title" content="Yogesh Chauhan, AI developer and computer science lecturer">
     <meta property="og:description"
-        content="Computer vision, RAG and GenAI systems, shown as working pipelines. Plus research, teaching and experience.">
+        content="Computer vision, RAG and GenAI projects, publications, teaching and experience.">
     <meta property="og:image" content="https://techyogeshchauhan.vercel.app/trickle/assets/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -25,51 +25,61 @@
 
     <link rel="icon" href="trickle/assets/favicon.svg" type="image/svg+xml">
 
-    <!-- Apply the saved theme before first paint -->
+    <!-- The page is white unless the visitor chose the dark theme. Applied before first paint -->
     <script>
         (function () {
             var saved = null;
             try { saved = localStorage.getItem('darkMode'); } catch (error) { /* storage blocked */ }
-            var dark = saved !== null ? saved === 'true' : matchMedia('(prefers-color-scheme: dark)').matches;
-            document.documentElement.classList.toggle('dark', dark);
+            document.documentElement.classList.toggle('dark', saved === 'true');
         })();
     </script>
 
+    <!-- Georgia comes with Windows, macOS and iOS. Gelasio has the same proportions and is
+         downloaded only by devices without it, such as Android phones. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..800&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
     <!-- Shown until React loads, and to visitors without JavaScript.
-         Keep the text in step with components/Hero.js. -->
+         Keep it in step with components/Sidebar.js and components/Intro.js. -->
     <div id="root">
-        <div class="shell">
-            <div class="site-header on-backdrop">
-                <div class="wrap"><span class="site-name">Yogesh Chauhan</span></div>
-            </div>
-            <div class="hero on-backdrop">
-                <div class="wrap">
-                    <div class="hero-text">
-                        <h1><span>Yogesh</span> <span>Chauhan</span></h1>
-                        <p class="hero-lede">I’m a computer science lecturer and AI developer in Uttarakhand, India. I
-                            build vision, retrieval and GenAI systems that run outside the notebook, and teach students
-                            to do the same.</p>
-                        <noscript>
-                            <p class="hero-actions">
-                                <a class="button" href="mailto:yogesh.chauhan.ai@gmail.com">Email me</a>
-                                <a class="button button-quiet" href="trickle/assets/Yogesh_Chauhan_Resume.pdf">Download
-                                    résumé</a>
-                            </p>
-                        </noscript>
-                    </div>
-                    <div class="hero-figure">
-                        <img class="hero-portrait" src="trickle/assets/portrait.webp" width="900" height="1112"
-                            alt="Portrait of Yogesh Chauhan" fetchpriority="high">
-                    </div>
-                </div>
-            </div>
+        <div class="page is-arriving">
+            <div class="site-header"></div>
+            <aside class="sidebar" aria-label="Profile">
+                <img class="sidebar-photo" src="trickle/assets/portrait.webp" width="900" height="1112"
+                    alt="Portrait of Yogesh Chauhan" fetchpriority="high">
+                <ul class="profile">
+                    <li class="profile-place"><svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/></svg> Haridwar, India</li>
+                    <li><a href="https://www.linkedin.com/in/yogesh-chauhan-40650523b/"><svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg> LinkedIn</a></li>
+                    <li><a href="https://github.com/techyogeshchauhan"><svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg> GitHub</a></li>
+                    <li><a href="https://x.com/yogesh_chau_mca"><svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg> X</a></li>
+                    <li><a href="trickle/assets/Yogesh_Chauhan_Resume.pdf"><svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0M9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1M4.5 9a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1zM4 10.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m.5 2.5a.5.5 0 0 1 0-1h4a.5.5 0 0 1 0 1z"/></svg> Résumé (PDF)</a></li>
+                </ul>
+            </aside>
+            <main>
+                <section class="intro">
+                    <h1>Yogesh Chauhan</h1>
+                    <p><a href="mailto:yogesh.chauhan.ai@gmail.com">yogesh.chauhan.ai@gmail.com</a></p>
+                    <p>I am a lecturer in Computer Science and Engineering at Haridwar University, Roorkee, and an AI
+                        developer. I build computer vision, retrieval and GenAI systems that run outside the notebook,
+                        and teach students to do the same.</p>
+                    <p>My recent work includes a YOLOv8 detector that finds electricity meter seals with
+                        <strong>97% accuracy</strong> and <a href="https://solar-suvidha.in/p2p/frontend/login.php">Solar
+                            Suvidha</a>, a live platform where people trade solar energy with each other. My paper on <a
+                            href="https://ijirt.org/publishedpaper/IJIRT204584_PAPER.pdf">the science of mantra
+                            chanting</a> was published in 2026, and a team I led took <strong>first place</strong> in the
+                        university hackathon held before the AI Impact Summit 2026.</p>
+                    <p>I hold a Master of Computer Application in Data Science from Dev Sanskriti Vishwavidyalaya. I am
+                        preparing for a PhD in AI and welcome research collaborations.</p>
+                    <noscript>
+                        <p>The project list needs JavaScript. My <a href="resume.html">full résumé</a> works without
+                            it.</p>
+                    </noscript>
+                </section>
+            </main>
         </div>
     </div>
 
@@ -81,14 +91,13 @@
     <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
     <script type="text/babel" src="components/Icon.js"></script>
-    <script type="text/babel" src="components/Motion.js"></script>
+    <script type="text/babel" src="components/Fold.js"></script>
     <script type="text/babel" src="components/Header.js"></script>
-    <script type="text/babel" src="components/Hero.js"></script>
-    <script type="text/babel" src="components/About.js"></script>
-    <script type="text/babel" src="components/Architecture.js"></script>
+    <script type="text/babel" src="components/Sidebar.js"></script>
+    <script type="text/babel" src="components/Intro.js"></script>
     <script type="text/babel" src="components/Projects.js"></script>
-    <script type="text/babel" src="components/Internship.js"></script>
     <script type="text/babel" src="components/Research.js"></script>
+    <script type="text/babel" src="components/Internship.js"></script>
     <script type="text/babel" src="components/Skills.js"></script>
     <script type="text/babel" src="components/Credentials.js"></script>
     <script type="text/babel" src="components/Contact.js"></script>

@@ -25,50 +25,39 @@ const subjects = [
 
 function Research() {
   return (
-    <section id="research" className="section section-panel" data-name="research" data-file="components/Research.js">
-      <div className="wrap">
-        <div className="section-head">
-          <h2>Research and teaching</h2>
-        </div>
-        <Picture
-          className="research-picture"
-          image={{
-            src: 'trickle/assets/scene-lecture.webp',
-            width: 1344,
-            height: 896,
-            alt: 'Sunlit lecture room with rows of wooden desks facing a green chalkboard, AI-generated'
-          }}
-        />
-        <div className="research">
-          <div>
-            <h3>Papers</h3>
-            <ul className="publications">
-              {publications.map((paper) => (
-                <li key={paper.title}>
-                  <h4>{paper.title}</h4>
-                  <p>{paper.venue}</p>
-                  {paper.url && (
-                    <div className="project-links">
-                      <ExternalLink href={paper.url}>Read the paper (PDF)</ExternalLink>
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
+    <section id="research" data-name="research" data-file="components/Research.js">
+      <h2>Publications</h2>
+      <ul className="entries">
+        {publications.map((paper) => (
+          <li key={paper.title}>
+            <h3>{paper.title}</h3>
+            <p className="soft"><em>{paper.venue}</em></p>
+            {paper.url && (
+              <p className="action">
+                <ExternalLink href={paper.url}>
+                  Read the paper (PDF)
+                  <Icon name="external" />
+                </ExternalLink>
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
-          <div className="teaching">
-            <h3>What I teach</h3>
-            <p>
-              I teach at university level, following outcome-based education and NEP 2020, with
-              research mentoring alongside the coursework.
-            </p>
-            <ul>
-              {subjects.map((subject) => <li key={subject}>{subject}</li>)}
-            </ul>
-          </div>
-        </div>
-      </div>
+function Teaching() {
+  return (
+    <section id="teaching" data-name="teaching" data-file="components/Research.js">
+      <h2>Teaching</h2>
+      <p>
+        I teach at university level, following outcome-based education and NEP 2020, with research
+        mentoring alongside the coursework. My subjects are:
+      </p>
+      <ul className="bullets">
+        {subjects.map((subject) => <li key={subject}>{subject}</li>)}
+      </ul>
     </section>
   );
 }

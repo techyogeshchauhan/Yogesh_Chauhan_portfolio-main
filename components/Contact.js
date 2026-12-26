@@ -102,65 +102,54 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className="section contact on-backdrop" data-name="contact" data-file="components/Contact.js">
-      <div className="wrap">
-        <div className="contact-intro">
-          <h2>Get in touch</h2>
-          <p>
-            I’m open to data science projects, AI prototypes, internships and research
-            collaborations.
-          </p>
-          <dl className="contact-details">
-            <dt>Email</dt>
-            <dd><a href={`mailto:${contactEmail}`}>{contactEmail}</a></dd>
-            <dt>Phone</dt>
-            <dd><a href="tel:+917983124911">+91 79831 24911</a></dd>
-            <dt>Location</dt>
-            <dd>Haridwar, Uttarakhand</dd>
-          </dl>
+    <section id="contact" data-name="contact" data-file="components/Contact.js">
+      <h2>Contact</h2>
+      <p>
+        I’m open to data science projects, AI prototypes, internships and research collaborations.
+        Email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>, call{' '}
+        <a href="tel:+917983124911">+91 79831 24911</a>, or write to me here.
+      </p>
+
+      <form className="contact-form" onSubmit={handleSubmit} noValidate aria-label="Contact form">
+        <div className="field-pair">
+          <ContactField name="name" label="Name" type="text" autoComplete="name" value={form.name} error={errors.name} onChange={handleChange} />
+          <ContactField name="email" label="Email" type="email" autoComplete="email" spellCheck={false} value={form.email} error={errors.email} onChange={handleChange} />
         </div>
 
-        <form className="contact-form" onSubmit={handleSubmit} noValidate aria-label="Contact form">
-          <div className="field-pair">
-            <ContactField name="name" label="Name" type="text" autoComplete="name" value={form.name} error={errors.name} onChange={handleChange} />
-            <ContactField name="email" label="Email" type="email" autoComplete="email" spellCheck={false} value={form.email} error={errors.email} onChange={handleChange} />
+        <fieldset>
+          <legend>Project type (optional)</legend>
+          <div className="choices">
+            {projectTypes.map((type) => (
+              <label key={type}>
+                <input
+                  type="checkbox"
+                  checked={form.projectTypes.includes(type)}
+                  onChange={() => handleTypeToggle(type)}
+                />
+                {type}
+              </label>
+            ))}
           </div>
+        </fieldset>
 
-          <fieldset>
-            <legend>Project type (optional)</legend>
-            <div className="choices">
-              {projectTypes.map((type) => (
-                <label key={type}>
-                  <input
-                    type="checkbox"
-                    checked={form.projectTypes.includes(type)}
-                    onChange={() => handleTypeToggle(type)}
-                  />
-                  {type}
-                </label>
-              ))}
-            </div>
-          </fieldset>
+        <ContactField name="message" label="Message" multiline rows="5" value={form.message} error={errors.message} onChange={handleChange} />
 
-          <ContactField name="message" label="Message" multiline rows="5" value={form.message} error={errors.message} onChange={handleChange} />
+        <div role="status">
+          {status === 'sent' && (
+            <p className="form-status">Message sent. I’ll reply to the email address you gave.</p>
+          )}
+          {status === 'failed' && (
+            <p className="form-status is-error">
+              Your message wasn’t sent. Try again, or{' '}
+              <a href={mailtoLink(form)}>send it from your own email app</a>.
+            </p>
+          )}
+        </div>
 
-          <div role="status">
-            {status === 'sent' && (
-              <p className="form-status">Message sent. I’ll reply to the email address you gave.</p>
-            )}
-            {status === 'failed' && (
-              <p className="form-status is-error">
-                Your message wasn’t sent. Try again, or{' '}
-                <a href={mailtoLink(form)}>send it from your own email app</a>.
-              </p>
-            )}
-          </div>
-
-          <button type="submit" className="button" disabled={status === 'sending'}>
-            {status === 'sending' ? 'Sending…' : 'Send message'}
-          </button>
-        </form>
-      </div>
+        <button type="submit" className="button" disabled={status === 'sending'}>
+          {status === 'sending' ? 'Sending…' : 'Send message'}
+        </button>
+      </form>
     </section>
   );
 }
