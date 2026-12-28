@@ -1,6 +1,8 @@
 // Group related implementations together. Each repository name is case-sensitive.
 const archiveGroups = [
   {
+    id: 'vision',
+    label: 'Vision & ML',
     title: 'Vision, machine learning and data analysis',
     entries: [
       ['PoultryEye AI', 'kuppi_project', 'Tracks birds across video frames with YOLOv8 to avoid counting the same bird twice. Estimates relative weight from apparent size and camera perspective.'],
@@ -13,6 +15,8 @@ const archiveGroups = [
     ]
   },
   {
+    id: 'language',
+    label: 'Language & RAG',
     title: 'Language, retrieval and learning tools',
     entries: [
       ['EduNexa', 'EduNexa-LIS', 'A learning platform with course enrolment, assignments and progress reports. AI tools summarise course materials, generate quizzes and answer questions.'],
@@ -26,6 +30,8 @@ const archiveGroups = [
     ]
   },
   {
+    id: 'web',
+    label: 'Web & Mobile',
     title: 'Web platforms and mobile apps',
     entries: [
       ['Kumbh Help', 'Kumbh', 'A mobile assistance app and a React control room for managing help centres, entrance locations and staff coordination.'],
@@ -41,6 +47,8 @@ const archiveGroups = [
     ]
   },
   {
+    id: 'teaching',
+    label: 'Teaching & Practice',
     title: 'Teaching materials and programming exercises',
     entries: [
       ['Information retrieval lecture', 'New-folder', 'Interactive teaching material on query representation, retrieval models and evaluation for computer science students.'],
@@ -53,28 +61,118 @@ const archiveGroups = [
 ];
 
 function ProjectArchive() {
+  const [activeGroup, setActiveGroup] = React.useState('vision');
+  const [query, setQuery] = React.useState('');
+
+  const allEntries = React.useMemo(
+    () =>
+      archiveGroups.flatMap((group) =>
+        group.entries.map(([name, repo, description]) => ({
+          groupId: group.id,
+          groupLabel: group.label,
+          name,
+          repo,
+          description
+        }))
+      ),
+    []
+  );
+
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredEntries = allEntries.filter((entry) => {
+    const matchesGroup = normalizedQuery ? true : activeGroup === 'all' || entry.groupId === activeGroup;
+    if (!matchesGroup) return false;
+    if (!normalizedQuery) return true;
+    return (
+      entry.name.toLowerCase().includes(normalizedQuery) ||
+      entry.repo.toLowerCase().includes(normalizedQuery) ||
+      entry.description.toLowerCase().includes(normalizedQuery)
+    );
+  });
+
   return (
-    <section aria-labelledby="archive-title">
-      <h2 id="archive-title">More projects and teaching resources</h2>
-      {archiveGroups.map((group) => (
-        <Fold key={group.title} title={group.title + ' (' + group.entries.length + ')'}>
-          <ul className="archive-list">
-            {group.entries.map(([name, repo, description]) => (
-              <li key={repo}>
-                <ExternalLink href={'https://github.com/techyogeshchauhan/' + repo}>
-                  {name}<Icon name="external" />
-                </ExternalLink>
-                <p>{description}</p>
-              </li>
-            ))}
-          </ul>
-        </Fold>
-      ))}
-      <p className="action">
-        <ExternalLink href="https://github.com/techyogeshchauhan">
-          Browse all public repositories <Icon name="external" />
-        </ExternalLink>
-      </p>
+    <section aria-labelledby="archive-title" style={{ marginTop: '3.25rem' }}>
+      <SectionHead
+        id="archive-title"
+        index="05"
+        title="More projects and teaching resources"
+        subtitle={`${allEntries.length} public GitHub repositories indexed by topic`}
+      />
+
+      <div className="filter-bar">
+        <div className="filter-pills" role="group" aria-label="Filter repositories by topic">
+          <button
+            type="button"
+            className="filter-pill"
+            aria-pressed={!normalizedQuery && activeGroup === 'all'}
+            onClick={() => {
+              setQuery('');
+              setActiveGroup('all');
+            }}
+          >
+            All ({allEntries.length})
+          </button>
+          {archiveGroups.map((group) => (
+            <button
+              key={group.id}
+              type="button"
+              className="filter-pill"
+              aria-pressed={!normalizedQuery && activeGroup === group.id}
+              onClick={() => {
+                setQuery('');
+                setActiveGroup(group.id);
+              }}
+            >
+              {group.label} ({group.entries.length})
+            </button>
+          ))}
+        </div>
+
+        <label className="search-box">
+          <span className="visually-hidden">Search repositories</span>
+          <Icon name="search" />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Filter repositories..."
+          />
+        </label>
+      </div>
+
+      {filteredEntries.length > 0 ? (
+        <div className="archive-grid">
+          {filteredEntries.map((entry) => (
+            <article key={entry.repo} className="archive-card">
+              <div>
+                <div className="archive-card-head">
+                  <ExternalLink
+                    href={'https://github.com/techyogeshchauhan/' + entry.repo}
+                    className="archive-card-title"
+                  >
+                    {entry.name}
+                  </ExternalLink>
+                  <Icon name="external" />
+                </div>
+                <p style={{ marginTop: '0.45rem' }}>{entry.description}</p>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginTop: '0.35rem' }}>
+                <span className="archive-repo">/{entry.repo}</span>
+                <span className="tag">{entry.groupLabel}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div className="pub-card">
+          <p>No repositories matched “{query}”. Clear the search box or switch topic tabs.</p>
+        </div>
+      )}
+
+      <ExternalLink href="https://github.com/techyogeshchauhan" className="action-link">
+        <span>Browse all public repositories on GitHub</span>
+        <Icon name="external" />
+      </ExternalLink>
     </section>
   );
 }

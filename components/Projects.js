@@ -1,6 +1,8 @@
-// Both project sections use Project. Images, evaluation notes and flows are optional.
+// Both project sections use Project. Images, evaluation notes, tags and flows are optional.
 const selectedProjects = [
   {
+    tag: 'Computer Vision',
+    badge: '97% Accuracy',
     title: 'Electricity meter seal detection',
     image: {
       src: 'trickle/assets/meter-seal-detection.webp',
@@ -21,6 +23,8 @@ const selectedProjects = [
     flow: ['Meter photo', 'YOLOv8 model', 'Confidence threshold', 'Seal present or missing', 'Excel audit record']
   },
   {
+    tag: 'GenAI & RAG',
+    badge: 'Multimodal',
     title: 'Multimodal RAG chatbot for documents and images',
     image: {
       src: 'trickle/assets/scene-rag.webp',
@@ -37,6 +41,8 @@ const selectedProjects = [
     link: { href: 'https://github.com/techyogeshchauhan/Multimodel-Rag-System', label: 'View the code' }
   },
   {
+    tag: 'Multimodal AI',
+    badge: 'DAIC-WOZ',
     title: 'MindCare AI: depression detection from audio, video and text',
     image: {
       src: 'trickle/assets/art-mindcare.svg',
@@ -52,6 +58,8 @@ const selectedProjects = [
     flow: ['Audio, video and text', 'CNN features', 'Ensemble model', 'Depression prediction', 'Dashboard']
   },
   {
+    tag: 'Speech & Vision',
+    badge: 'Auto-AVSR Inspired',
     title: 'Lip reading without audio',
     image: {
       src: 'trickle/assets/art-lipreading.svg',
@@ -71,6 +79,8 @@ const selectedProjects = [
 
 const otherProjects = [
   {
+    tag: 'Hackathon Winner',
+    badge: '1st Place',
     title: 'AlumniSync · Alumni scheduling and engagement',
     role: 'I led a four-person team that won first place at the university hackathon ahead of the AI Impact Summit 2026.',
     system: 'Our platform combines an alumni directory, event calendar and jobs board. Organisers can create events, send notifications and track responses. Alumni can maintain profiles, find opportunities and RSVP to events.',
@@ -78,6 +88,7 @@ const otherProjects = [
     link: { href: 'https://github.com/techyogeshchauhan/alumni-scheduler', label: 'View AlumniSync on GitHub' }
   },
   {
+    tag: 'GIS & Analytics',
     title: 'Smart meter mapping and power outage analysis',
     role: 'At Assetplus Consulting, I worked on smart meter analytics and GIS mapping, documented the APC GIS Portal and reviewed how the GESCOM peer-to-peer energy trading platform processes transactions.',
     system: 'The mapping application reads meter, distribution transformer and feeder records from separate Excel sheets. It uses their coordinates and network identifiers to place them on a map for inspection.',
@@ -85,6 +96,8 @@ const otherProjects = [
     link: { href: 'https://github.com/techyogeshchauhan/apc_project_Gis', label: 'View the mapping project' }
   },
   {
+    tag: 'Energy Platform',
+    badge: '25+ REST APIs',
     title: 'Solar Suvidha: peer-to-peer energy trading',
     image: {
       src: 'trickle/assets/scene-solar.webp',
@@ -106,6 +119,7 @@ const otherProjects = [
     link: { href: 'https://solar-suvidha.in/p2p/frontend/login.php', label: 'Open the live platform' }
   },
   {
+    tag: 'Enterprise GenAI',
     title: 'Dot Net Tricks support chatbot',
     image: {
       src: 'trickle/assets/scene-support.webp',
@@ -122,6 +136,8 @@ const otherProjects = [
     link: { href: 'https://schlorhat-ai-support-front.onrender.com/', label: 'Open the live chatbot' }
   },
   {
+    tag: 'Voice & Vision',
+    badge: 'State Top 75',
     title: 'Uttarakhand tourism guide with voice and vision',
     image: {
       src: 'trickle/assets/scene-tourism.webp',
@@ -138,6 +154,7 @@ const otherProjects = [
     link: { href: 'https://github.com/techyogeshchauhan/Uttarakhand-AI', label: 'View the tourism project' }
   },
   {
+    tag: 'Computer Vision',
     title: 'Wildfire and smoke detection',
     image: {
       src: 'trickle/assets/wildfire-detection.webp',
@@ -154,6 +171,7 @@ const otherProjects = [
     link: { href: 'https://github.com/techyogeshchauhan/wildfire-detection/tree/master', label: 'View the code' }
   },
   {
+    tag: 'Machine Learning',
     title: 'Crop recommendation from soil and weather data',
     image: {
       src: 'trickle/assets/scene-crop.webp',
@@ -171,12 +189,28 @@ const otherProjects = [
   }
 ];
 
+function splitTools(toolsText) {
+  return toolsText
+    .replace(/\s+and\s+/g, ', ')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
 function Project({ project, open }) {
+  const toolItems = project.tools ? splitTools(project.tools) : [];
+
   return (
-    <Fold title={project.title} open={open}>
+    <Fold title={project.title} tag={project.tag} badge={project.badge} open={open}>
       {project.image && (
         <figure className="project-picture">
-          <img {...project.image} loading="lazy" />
+          <img
+            src={project.image.src}
+            width={project.image.width}
+            height={project.image.height}
+            alt={project.image.alt}
+            loading="lazy"
+          />
           <figcaption>{project.caption}</figcaption>
         </figure>
       )}
@@ -192,22 +226,27 @@ function Project({ project, open }) {
         </>
       )}
       {project.research && <p>{project.research}</p>}
-      {project.tools && <p className="soft"><em>{project.tools}</em></p>}
+      {toolItems.length > 0 && (
+        <div className="tool-pills" aria-label="Technologies used">
+          {toolItems.map((tool) => (
+            <span key={tool} className="tool-pill">{tool}</span>
+          ))}
+        </div>
+      )}
       {project.flow && (
         <div className="flow">
+          <span className="flow-label">Pipeline</span>
           <ol aria-label="How it works">
-            {project.flow.map((step) => <li key={step}>{step}</li>)}
+            {project.flow.map((step) => <li key={step}><span>{step}</span></li>)}
           </ol>
         </div>
       )}
       {project.link && (
-        <p className="action">
-          <ExternalLink href={project.link.href}>
-            {project.link.label}
-            <span className="visually-hidden"> for {project.title}</span>
-            <Icon name="external" />
-          </ExternalLink>
-        </p>
+        <ExternalLink href={project.link.href} className="action-link">
+          <span>{project.link.label}</span>
+          <span className="visually-hidden"> for {project.title}</span>
+          <Icon name="external" />
+        </ExternalLink>
       )}
     </Fold>
   );
@@ -217,15 +256,33 @@ function Projects() {
   return (
     <div id="work" data-name="projects" data-file="components/Projects.js">
       <section aria-labelledby="selected-title">
-        <h2 id="selected-title">Selected research and projects</h2>
-        {selectedProjects.map((project, index) => (
-          <Project key={project.title} project={project} open={index === 0} />
-        ))}
+        <SectionHead
+          id="selected-title"
+          index="03"
+          title="Selected research and projects"
+          subtitle="Featured vision, multimodal and retrieval case studies"
+        />
+        <div className="card-stack">
+          {selectedProjects.map((project, index) => (
+            <Project key={project.title} project={project} open={index === 0} />
+          ))}
+        </div>
       </section>
-      <section aria-labelledby="other-title">
-        <h2 id="other-title">Other projects and engineering work</h2>
-        {otherProjects.map((project) => <Project key={project.title} project={project} />)}
+
+      <section aria-labelledby="other-title" style={{ marginTop: '3.25rem' }}>
+        <SectionHead
+          id="other-title"
+          index="04"
+          title="Other projects and engineering work"
+          subtitle="Hackathon systems, GIS tools and production web platforms"
+        />
+        <div className="card-stack">
+          {otherProjects.map((project) => (
+            <Project key={project.title} project={project} />
+          ))}
+        </div>
       </section>
+
       <ProjectArchive />
     </div>
   );

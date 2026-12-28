@@ -9,15 +9,13 @@ const navItems = [
   { id: 'contact', label: 'Contact' }
 ];
 
-// Section links and the theme switch. A column beside the text on wide screens, a
-// row above it on smaller ones.
+// Sticky glass research bar with active section tracking and theme toggle.
 function Header() {
   const [isDarkMode, setIsDarkMode] = React.useState(() =>
     document.documentElement.classList.contains('dark')
   );
   const [currentId, setCurrentId] = React.useState(null);
 
-  // Mark the section that crosses the upper part of the screen.
   React.useEffect(() => {
     const visible = new Set();
     const observer = new IntersectionObserver(
@@ -29,7 +27,7 @@ function Header() {
         const match = navItems.find((item) => visible.has(item.id));
         setCurrentId(match ? match.id : null);
       },
-      { rootMargin: '-20% 0px -79% 0px' }
+      { rootMargin: '-20% 0px -75% 0px' }
     );
     navItems.forEach((item) => {
       const section = document.getElementById(item.id);
@@ -51,25 +49,40 @@ function Header() {
 
   return (
     <header className="site-header" data-name="header" data-file="components/Header.js">
-      <nav aria-label="Main">
-        <ul>
-          {navItems.map((item) => (
-            <li key={item.id}>
-              <a href={`#${item.id}`} aria-current={currentId === item.id ? 'true' : undefined}>
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <button
-        type="button"
-        className="theme-button"
-        onClick={toggleTheme}
-        aria-label={isDarkMode ? 'Switch to light theme' : 'Switch to dark theme'}
-      >
-        <Icon name={isDarkMode ? 'sun' : 'moon'} />
-      </button>
+      <div className="header-inner">
+        <a href="#home" className="brand-mark">
+          <span className="brand-badge">YC</span>
+          <span>CAIR · SRHU</span>
+        </a>
+
+        <nav className="header-nav" aria-label="Main">
+          <ul>
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} aria-current={currentId === item.id ? 'true' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="header-actions">
+          <a href="resume.html" className="header-resume-btn">
+            <Icon name="file" />
+            <span>Résumé</span>
+          </a>
+          <button
+            type="button"
+            className="theme-button"
+            onClick={toggleTheme}
+            aria-label={isDarkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={isDarkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+          >
+            <Icon name={isDarkMode ? 'sun' : 'moon'} />
+          </button>
+        </div>
+      </div>
     </header>
   );
 }

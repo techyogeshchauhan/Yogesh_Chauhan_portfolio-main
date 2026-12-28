@@ -40,23 +40,25 @@ function App() {
   }, []);
 
   return (
-    <div className="page" data-name="portfolio-app" data-file="app.js">
+    <div className="shell" data-name="portfolio-app" data-file="app.js">
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
-      <Sidebar />
-      <main id="main" tabIndex="-1">
-        <Intro />
-        <SrhuProjects />
-        <Interests />
-        <Projects />
-        <Research />
-        <Internship />
-        <Education />
-        <Teaching />
-        <Skills />
-        <Credentials />
-        <Contact />
-      </main>
+      <div className="layout">
+        <Sidebar />
+        <main id="main" tabIndex="-1">
+          <Intro />
+          <Interests />
+          <SrhuProjects />
+          <Projects />
+          <Research />
+          <Internship />
+          <Education />
+          <Teaching />
+          <Skills />
+          <Credentials />
+          <Contact />
+        </main>
+      </div>
       <Footer />
     </div>
   );
