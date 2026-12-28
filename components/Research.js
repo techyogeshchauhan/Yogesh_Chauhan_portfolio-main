@@ -26,7 +26,7 @@ const subjects = [
 function Research() {
   return (
     <section id="research" data-name="research" data-file="components/Research.js">
-      <h2>Publications</h2>
+      <h2>Publications and manuscripts</h2>
       <ul className="entries">
         {publications.map((paper) => (
           <li key={paper.title}>
@@ -52,8 +52,9 @@ function Teaching() {
     <section id="teaching" data-name="teaching" data-file="components/Research.js">
       <h2>Teaching</h2>
       <p>
-        I teach at university level, following outcome-based education and NEP 2020, with research
-        mentoring alongside the coursework. My subjects are:
+        At Haridwar University, I taught undergraduate courses, ran programming labs and
+        mentored B.Tech. capstone teams. At DSVV, I led practical AI sessions for MCA and
+        B.Tech. students. My teaching covered the following subjects.
       </p>
       <ul className="bullets">
         {subjects.map((subject) => <li key={subject}>{subject}</li>)}

@@ -1,14 +1,27 @@
 // Newest first.
 const jobs = [
   {
+    title: 'Associate AI Engineer',
+    place: 'Centre for Artificial Intelligence Research (CAIR), Swami Rama Himalayan University (SRHU)',
+    period: '15 July 2026 to present',
+    summary: 'I work on applied AI and software development across assistive technology, healthcare and university services.',
+    points: [
+      'Contribute to offline speech recognition and synthesis for Vaani AI, and image quality checks, retinal grading and model interpretation for RetinaAI.',
+      'Help translate neonatal treatment workflows into interactive assessments and searchable reference material in STW Neo.',
+      'Develop tools for faculty research reporting, event approvals and conference operations in Campus Capture and CONE.',
+      'Contribute to Vedam’s bilingual research library, the SANYOD and AstroWala learning platforms and a district reporting portal for the Juvenile Justice Commission.'
+    ],
+    link: { href: '#srhu', label: 'Explore my SRHU projects' }
+  },
+  {
     title: 'Lecturer, Computer Science and Engineering',
     place: 'Haridwar University, Roorkee',
-    period: 'July 2026 to present',
+    period: 'July to October 2026',
     summary: 'Undergraduate lectures in AI, machine learning, data science, Python and DBMS.',
     points: [
-      'Design course materials and lab exercises aligned with NEP 2020 and outcome-based education.',
-      'Mentor B.Tech. students on capstone AI projects and research-oriented problem solving.',
-      'Run sessions that combine theory, coding labs and real case studies.'
+      'Designed courses and labs aligned with NEP 2020 and outcome-based education.',
+      'Mentored B.Tech. students on AI capstone projects and research questions.',
+      'Combined lectures with coding labs and case studies.'
     ]
   },
   {
@@ -54,7 +67,7 @@ const jobs = [
     title: 'Data Science Intern',
     place: 'Cognifyz Technologies',
     period: 'January to February 2024',
-    summary: 'Data cleaning, analysis and model-oriented project tasks, with research and documentation.'
+    summary: 'Analysed restaurant ratings, location, price, table booking and online delivery. Prepared features for predictive modelling and visualised customer preferences.'
   }
 ];
 
@@ -90,6 +103,7 @@ function Internship() {
               {job.points.map((point) => <li key={point}>{point}</li>)}
             </ul>
           )}
+          {job.link && <p className="action"><a href={job.link.href}>{job.link.label}</a></p>}
         </Fold>
       ))}
       <p className="action"><a href="resume.html">Read the full résumé</a></p>

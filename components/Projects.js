@@ -1,5 +1,4 @@
-// Each project opens to the problem, the system, my part in it, the tools and the
-// path from input to output. `caption` says what the picture is.
+// Both project sections use Project. Images, evaluation notes and flows are optional.
 const selectedProjects = [
   {
     title: 'Electricity meter seal detection',
@@ -72,6 +71,20 @@ const selectedProjects = [
 
 const otherProjects = [
   {
+    title: 'AlumniSync · Alumni scheduling and engagement',
+    role: 'I led a four-person team that won first place at the university hackathon ahead of the AI Impact Summit 2026.',
+    system: 'Our platform combines an alumni directory, event calendar and jobs board. Organisers can create events, send notifications and track responses. Alumni can maintain profiles, find opportunities and RSVP to events.',
+    tools: 'Python, Flask, MongoDB and Celery',
+    link: { href: 'https://github.com/techyogeshchauhan/alumni-scheduler', label: 'View AlumniSync on GitHub' }
+  },
+  {
+    title: 'Smart meter mapping and power outage analysis',
+    role: 'At Assetplus Consulting, I worked on smart meter analytics and GIS mapping, documented the APC GIS Portal and reviewed how the GESCOM peer-to-peer energy trading platform processes transactions.',
+    system: 'The mapping application reads meter, distribution transformer and feeder records from separate Excel sheets. It uses their coordinates and network identifiers to place them on a map for inspection.',
+    tools: 'Python, Flask, Excel and GIS',
+    link: { href: 'https://github.com/techyogeshchauhan/apc_project_Gis', label: 'View the mapping project' }
+  },
+  {
     title: 'Solar Suvidha: peer-to-peer energy trading',
     image: {
       src: 'trickle/assets/scene-solar.webp',
@@ -121,7 +134,8 @@ const otherProjects = [
     system: 'This prototype recognises landmarks, takes spoken questions and plans an itinerary in Hindi, Garhwali, Kumaoni and English. It reached the top 75 in a state-level hackathon.',
     role: 'I built the solution concept, the computer vision flow, the voice interaction and the pitch prototype.',
     tools: 'Flask, React, OpenCV, speech AI, and the Gemini and OpenAI APIs',
-    flow: ['Voice or image', 'Landmark', 'GenAI planning', 'Regional language', 'Itinerary']
+    flow: ['Voice or image', 'Landmark', 'GenAI planning', 'Regional language', 'Itinerary'],
+    link: { href: 'https://github.com/techyogeshchauhan/Uttarakhand-AI', label: 'View the tourism project' }
   },
   {
     title: 'Wildfire and smoke detection',
@@ -160,20 +174,32 @@ const otherProjects = [
 function Project({ project, open }) {
   return (
     <Fold title={project.title} open={open}>
-      <figure className="project-picture">
-        <img {...project.image} loading="lazy" />
-        <figcaption>{project.caption}</figcaption>
-      </figure>
-      <p><strong>Problem:</strong> {project.problem}</p>
-      <p><strong>System:</strong> {project.system}</p>
-      <p><strong>My part:</strong> {project.role}</p>
-      <p><strong>Built with:</strong> {project.tools}.</p>
-      <div className="flow">
-        <strong>How it works:</strong>{' '}
-        <ol>
-          {project.flow.map((step) => <li key={step}>{step}</li>)}
-        </ol>
-      </div>
+      {project.image && (
+        <figure className="project-picture">
+          <img {...project.image} loading="lazy" />
+          <figcaption>{project.caption}</figcaption>
+        </figure>
+      )}
+      {project.problem ? (
+        <>
+          <p>{project.problem} {project.system}</p>
+          <p>{project.role}</p>
+        </>
+      ) : (
+        <>
+          <p>{project.role}</p>
+          <p>{project.system}</p>
+        </>
+      )}
+      {project.research && <p>{project.research}</p>}
+      {project.tools && <p className="soft"><em>{project.tools}</em></p>}
+      {project.flow && (
+        <div className="flow">
+          <ol aria-label="How it works">
+            {project.flow.map((step) => <li key={step}>{step}</li>)}
+          </ol>
+        </div>
+      )}
       {project.link && (
         <p className="action">
           <ExternalLink href={project.link.href}>
@@ -199,13 +225,8 @@ function Projects() {
       <section aria-labelledby="other-title">
         <h2 id="other-title">Other projects and engineering work</h2>
         {otherProjects.map((project) => <Project key={project.title} project={project} />)}
-        <p className="action">
-          <ExternalLink href="https://github.com/techyogeshchauhan">
-            See all my code on GitHub
-            <Icon name="external" />
-          </ExternalLink>
-        </p>
       </section>
+      <ProjectArchive />
     </div>
   );
 }

@@ -33,6 +33,12 @@ class ErrorBoundary extends React.Component {
 }
 
 function App() {
+  // Section anchors become available only after React replaces the static intro.
+  React.useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+  }, []);
+
   return (
     <div className="page" data-name="portfolio-app" data-file="app.js">
       <a className="skip-link" href="#main">Skip to content</a>
@@ -40,6 +46,7 @@ function App() {
       <Sidebar />
       <main id="main" tabIndex="-1">
         <Intro />
+        <SrhuProjects />
         <Interests />
         <Projects />
         <Research />

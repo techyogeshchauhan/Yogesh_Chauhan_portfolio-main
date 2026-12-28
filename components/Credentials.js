@@ -1,7 +1,7 @@
 const awards = [
   {
     title: 'First place, university-level hackathon',
-    desc: 'Led a team of four at the AI Impact Summit 2026 Pre-Summit Event. We built AlumniSync, an AI-enabled platform for alumni scheduling and engagement.'
+    desc: 'I led a team of four to first place at Dev Sanskriti Vishwavidyalaya’s AI Impact Summit 2026 Pre-Summit Event. We built AlumniSync for alumni scheduling and engagement.'
   },
   {
     title: 'Top 75, state-level Emerging Technology Hackathon',

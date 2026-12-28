@@ -105,7 +105,7 @@ function Contact() {
     <section id="contact" data-name="contact" data-file="components/Contact.js">
       <h2>Contact</h2>
       <p>
-        I’m open to data science projects, AI prototypes, internships and research collaborations.
+        I welcome research collaborations and projects in speech technology, computer vision and applied AI.
         Email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>, call{' '}
         <a href="tel:+917983124911">+91 79831 24911</a>, or write to me here.
       </p>

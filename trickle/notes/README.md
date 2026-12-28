@@ -8,9 +8,9 @@ Live at https://techyogeshchauhan.vercel.app/
 A fixed column holds the photo and profile links. The text beside it runs in this order:
 
 1. **Introduction**: name, email and a short biography
-2. **Research interests**
-3. **Projects**: selected research and projects, then other projects. Each title opens to a picture,
-   the problem, the system, my part, the tools and the steps from input to output.
+2. **Projects at SRHU** covers the current CAIR role, with ten expandable project descriptions.
+3. **Research interests and projects** includes selected research, engineering projects and a
+   topic-based archive of public repositories and teaching resources.
 4. **Publications**
 5. **Experience** and **Education**
 6. **Teaching**
@@ -25,7 +25,12 @@ Content sits in arrays at the top of each file in `components/`.
 - Change the introduction: `Intro.js` and the static copy in `index.html`
 - Add a research interest: `Intro.js`
 - Add a profile link: `Sidebar.js` and the static copy in `index.html`
-- Add a project: `Projects.js`. It needs an `image` and a `caption`.
+- Edit CAIR projects in `SrhuProjects.js`. Keep the summary in `Internship.js` and the
+  no-JavaScript list in `index.html` up to date.
+- Add other project studies in `Projects.js`. Both sections use the same `Project` component.
+  Supply `title`, `role` and `system`. Optional fields include `research`, `tools`, `flow`,
+  `problem`, `link` and an `image` with its `caption`.
+- Add a repository to a group in `ProjectArchive.js` using its name, repository slug and short description.
 - Add a job or degree: `Internship.js`
 - Add a paper or subject: `Research.js`
 - Add an award or certificate: `Credentials.js`
@@ -55,6 +60,7 @@ Content sits in arrays at the top of each file in `components/`.
 ## Assets in use
 
 - `portrait.webp` (from `yogu2.png`)
+- `campus-capture.jpg`, `vedam.jpg`, `sanyod.jpg` and `astrowala.jpg` show the public websites.
 - `meter-seal-detection.webp` (from `meeter.jpg`)
 - `wildfire-detection.webp` (from `wildfire.png`)
 - `scene-*.webp`: AI-generated pictures (FLUX.1 schnell), not photos of the projects. Their
@@ -63,4 +69,4 @@ Content sits in arrays at the top of each file in `components/`.
 - `favicon.svg`, `og-card.png`
 - `Yogesh_Chauhan_Resume.pdf`: `resume.html` printed to PDF
 
-Last Updated: December 2026
+Last updated 28 December 2026

@@ -289,6 +289,12 @@ main {
   column-gap: 1.125rem;
 }
 
+@media (max-width: 30rem) {
+  .site-header ul {
+    column-gap: 0.875rem;
+  }
+}
+
 .site-header a {
   display: block;
   padding-block: 0.625rem;
@@ -359,7 +365,7 @@ main {
 }
 
 .sidebar-photo {
-  width: min(100%, 17rem);
+  width: min(60vw, 17rem);
   aspect-ratio: 1;
   margin-inline: auto;
   border-radius: 10px;
@@ -556,6 +562,24 @@ main {
 .project-picture img {
   width: 100%;
   border-radius: 6px;
+}
+
+#srhu .project-picture img {
+  aspect-ratio: 480 / 590;
+  object-fit: contain;
+}
+
+.archive-list > li + li {
+  margin-top: 0.875rem;
+}
+
+.archive-list a {
+  font-weight: 700;
+}
+
+.archive-list .icon {
+  margin-left: 0.375em;
+  font-size: 0.8em;
 }
 
 .project-picture figcaption {
