@@ -56,20 +56,38 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-function createTransporter() {
-  const user = (process.env.SMTP_USER || '').trim();
-  const pass = (process.env.SMTP_PASS || '').replace(/\s+/g, '');
+function cleanEnv(value) {
+  const trimmed = String(value || '').trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
+function createMailConfig() {
+  const user = cleanEnv(process.env.SMTP_USER);
+  const pass = cleanEnv(process.env.SMTP_PASS).replace(/\s+/g, '');
   if (!user || !pass) return null;
 
-  const port = Number(process.env.SMTP_PORT || 465);
-  const secure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : port === 465;
+  const host = cleanEnv(process.env.SMTP_HOST) || 'smtp.gmail.com';
+  const port = Number(cleanEnv(process.env.SMTP_PORT) || 465);
+  const secureEnv = cleanEnv(process.env.SMTP_SECURE);
+  const secure = secureEnv ? secureEnv.toLowerCase() === 'true' : port === 465;
+  const recipient = cleanEnv(process.env.CONTACT_TO) || user;
 
-  return nodemailer.createTransport({
-    host: process.env.SMTP_HOST || 'smtp.gmail.com',
-    port,
-    secure,
-    auth: { user, pass }
-  });
+  return {
+    smtpUser: user,
+    recipient,
+    transporter: nodemailer.createTransport({
+      host,
+      port,
+      secure,
+      auth: { user, pass }
+    })
+  };
 }
 
 module.exports = async function handler(req, res) {
@@ -104,14 +122,13 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  const transporter = createTransporter();
-  if (!transporter) {
+  const mailConfig = createMailConfig();
+  if (!mailConfig) {
     sendJson(res, 503, { error: 'SMTP is not configured on this server.' });
     return;
   }
 
-  const smtpUser = process.env.SMTP_USER.trim();
-  const recipient = (process.env.CONTACT_TO || smtpUser).trim();
+  const { transporter, smtpUser, recipient } = mailConfig;
   const topicText = projectTypes.length > 0 ? projectTypes.join(', ') : 'Not specified';
 
   try {
