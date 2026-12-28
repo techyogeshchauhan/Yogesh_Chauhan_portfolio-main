@@ -3,7 +3,14 @@
 const iconPaths = {
   external: 'M14 5h5v5M19 5l-8 8M17 14v5H5V7h5',
   sun: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M18.4 5.6l-1.1 1.1M6.7 17.3l-1.1 1.1',
-  moon: 'M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z'
+  moon: 'M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z',
+  chevron: 'M6 9l6 6 6-6',
+  mail: 'M4 6h16a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2zm18 2l-10 6L2 8',
+  phone: 'M22 16.92v3a2 2 0 01-2.18 2 19.86 19.86 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.86 19.86 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z',
+  search: 'M11 19a8 8 0 100-16 8 8 0 000 16zm10 2l-4.35-4.35',
+  download: 'M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2',
+  copy: 'M9 9h10v10H9zM5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1',
+  check: 'M5 13l4 4L19 7'
 };
 
 // Solid shapes from Bootstrap Icons (MIT), on a 16 by 16 grid.
@@ -41,9 +48,9 @@ function Icon({ name }) {
 }
 
 // Link that leaves the site. The hidden text says so to screen readers.
-function ExternalLink({ href, children }) {
+function ExternalLink({ href, className, children }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
+    <a href={href} className={className} target="_blank" rel="noopener noreferrer">
       {children}
       <span className="visually-hidden"> (opens in a new tab)</span>
     </a>

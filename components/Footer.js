@@ -1,8 +1,10 @@
 function Footer() {
   return (
     <footer className="site-footer" data-name="footer" data-file="components/Footer.js">
-      <p>© {new Date().getFullYear()} Yogesh Chauhan</p>
-      <a href="#home">Back to top</a>
+      <div className="footer-inner">
+        <p>© {new Date().getFullYear()} Yogesh Chauhan · Associate AI Engineer, CAIR (SRHU)</p>
+        <a href="#home">Back to top ↑</a>
+      </div>
     </footer>
   );
 }

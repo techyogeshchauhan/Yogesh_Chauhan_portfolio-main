@@ -4,6 +4,7 @@ const jobs = [
     title: 'Associate AI Engineer',
     place: 'Centre for Artificial Intelligence Research (CAIR), Swami Rama Himalayan University (SRHU)',
     period: '15 July 2026 to present',
+    current: true,
     summary: 'I work on applied AI and software development across assistive technology, healthcare and university services.',
     points: [
       'Contribute to offline speech recognition and synthesis for Vaani AI, and image quality checks, retinal grading and model interpretation for RetinaAI.',
@@ -76,51 +77,77 @@ const degrees = [
     title: 'Master of Computer Application, Data Science',
     place: 'Dev Sanskriti Vishwavidyalaya, Haridwar',
     period: 'July 2024 to June 2026',
-    grade: 'CGPA 8.85 out of 10.'
+    grade: 'CGPA 8.85 out of 10'
   },
   {
     title: 'Bachelor of Science, Information Technology',
     place: 'Dev Sanskriti Vishwavidyalaya, Haridwar',
     period: 'July 2020 to June 2023',
-    grade: 'CGPA 7.26 out of 10.'
+    grade: 'CGPA 7.26 out of 10'
   }
 ];
 
 function Internship() {
   return (
-    <section id="experience" data-name="internship" data-file="components/Internship.js">
-      <h2>Experience</h2>
-      {jobs.map((job, index) => (
-        <Fold
-          key={job.period}
-          title={job.title}
-          note={<><em>{job.place}</em>, {job.period}</>}
-          open={index === 0}
-        >
-          <p>{job.summary}</p>
-          {job.points && (
-            <ul className="bullets">
-              {job.points.map((point) => <li key={point}>{point}</li>)}
-            </ul>
-          )}
-          {job.link && <p className="action"><a href={job.link.href}>{job.link.label}</a></p>}
-        </Fold>
-      ))}
-      <p className="action"><a href="resume.html">Read the full résumé</a></p>
+    <section id="experience" aria-labelledby="experience-title" data-name="internship" data-file="components/Internship.js">
+      <SectionHead
+        id="experience-title"
+        index="07"
+        title="Experience"
+        subtitle="Research engineering, teaching and industry internships"
+      />
+      <div className="timeline">
+        {jobs.map((job, index) => (
+          <div
+            key={job.period + job.title}
+            className={job.current ? 'timeline-item timeline-item--active' : 'timeline-item'}
+          >
+            <Fold
+              title={job.title}
+              note={job.place}
+              tag={job.period}
+              badge={job.current ? 'Current' : undefined}
+              open={index === 0}
+            >
+              <p>{job.summary}</p>
+              {job.points && (
+                <ul className="bullets">
+                  {job.points.map((point) => <li key={point}>{point}</li>)}
+                </ul>
+              )}
+              {job.link && (
+                <a href={job.link.href} className="action-link">
+                  <span>{job.link.label}</span>
+                </a>
+              )}
+            </Fold>
+          </div>
+        ))}
+      </div>
+      <a href="resume.html" className="action-link">
+        <Icon name="file" />
+        <span>Read the full résumé</span>
+      </a>
     </section>
   );
 }
 
 function Education() {
   return (
-    <section id="education" data-name="education" data-file="components/Internship.js">
-      <h2>Education</h2>
-      <ul className="entries">
+    <section id="education" aria-labelledby="education-title" data-name="education" data-file="components/Internship.js">
+      <SectionHead
+        id="education-title"
+        index="08"
+        title="Education"
+        subtitle="Academic qualifications in Data Science and Information Technology"
+      />
+      <ul className="card-grid-2">
         {degrees.map((degree) => (
-          <li key={degree.title}>
-            <h3>{degree.title}</h3>
-            <p className="soft"><em>{degree.place}</em>, {degree.period}</p>
-            <p>{degree.grade}</p>
+          <li key={degree.title} className="edu-card">
+            <span className="tag">{degree.period}</span>
+            <h3 style={{ marginTop: '0.5rem' }}>{degree.title}</h3>
+            <p className="edu-meta"><em>{degree.place}</em></p>
+            <span className="edu-grade">{degree.grade}</span>
           </li>
         ))}
       </ul>

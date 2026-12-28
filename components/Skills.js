@@ -10,15 +10,27 @@ const skillGroups = [
 
 function Skills() {
   return (
-    <section id="skills" data-name="skills" data-file="components/Skills.js">
-      <h2>Skills</h2>
-      <dl className="skills-list">
-        {skillGroups.map((group) => (
-          <div key={group.name}>
-            <dt>{group.name}</dt>
-            <dd>{group.skills}</dd>
-          </div>
-        ))}
+    <section id="skills" aria-labelledby="skills-title" data-name="skills" data-file="components/Skills.js">
+      <SectionHead
+        id="skills-title"
+        index="10"
+        title="Skills"
+        subtitle="Technical stack across on-device AI, vision, retrieval and full-stack software"
+      />
+      <dl className="skills-grid">
+        {skillGroups.map((group) => {
+          const items = group.skills.split(' · ').map((item) => item.trim()).filter(Boolean);
+          return (
+            <div key={group.name} className="skill-card">
+              <dt>{group.name}</dt>
+              <dd>
+                {items.map((item) => (
+                  <span key={item} className="tool-pill">{item}</span>
+                ))}
+              </dd>
+            </div>
+          );
+        })}
       </dl>
     </section>
   );
