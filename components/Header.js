@@ -1,6 +1,6 @@
 const navItems = [
-  { id: 'srhu', label: 'SRHU' },
   { id: 'work', label: 'Projects' },
+  { id: 'interests', label: 'Interests' },
   { id: 'research', label: 'Publications' },
   { id: 'experience', label: 'Experience' },
   { id: 'teaching', label: 'Teaching' },

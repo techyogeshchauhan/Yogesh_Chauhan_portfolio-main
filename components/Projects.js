@@ -1,8 +1,8 @@
-// Both project sections use Project. Images, evaluation notes, tags and flows are optional.
+// All project sections use Project. Images, evaluation notes, tags and flows are optional.
 const selectedProjects = [
   {
     tag: 'Computer Vision',
-    badge: '97% Accuracy',
+    badge: '97% reported accuracy',
     title: 'Electricity meter seal detection',
     image: {
       src: 'trickle/assets/meter-seal-detection.webp',
@@ -14,7 +14,7 @@ const selectedProjects = [
     problem: 'Checking meter seals by hand is slow and inconsistent.',
     system: (
       <>
-        A YOLOv8 detector finds the terminal seals in a field photo with <strong>97% accuracy</strong>,
+        A YOLOv8 detector finds the terminal seals in a field photo with <strong>97% reported accuracy</strong>,
         then logs a yes or no for each meter in an Excel audit record.
       </>
     ),
@@ -74,6 +74,14 @@ const selectedProjects = [
     tools: 'Python, PyTorch, CNNs and temporal convolutional networks',
     flow: ['Video frames', 'Mouth region', 'CNN features', 'Temporal model', 'Predicted text'],
     link: { href: 'https://github.com/techyogeshchauhan/Lipreading_using_Temporal_Convolutional_Networks', label: 'View the code' }
+  },
+  {
+    tag: 'AI in Education',
+    title: 'EduNexa · AI learning management system',
+    role: 'I combined course management, assignments and progress tracking with an AI learning assistant.',
+    system: 'Students can ask questions about course materials, generate summaries and practise with quizzes.',
+    tools: 'React, TypeScript and Flask',
+    link: { href: 'https://github.com/techyogeshchauhan/EduNexa-LIS', label: 'View EduNexa on GitHub' }
   }
 ];
 
@@ -117,77 +125,16 @@ const otherProjects = [
     tools: 'PHP, MySQL, Bootstrap and jQuery',
     flow: ['Buyer or seller login', 'Energy requirement', 'Priority scoring engine', 'Token check', 'Settlement workflow'],
     link: { href: 'https://solar-suvidha.in/p2p/frontend/login.php', label: 'Open the live platform' }
-  },
-  {
-    tag: 'Enterprise GenAI',
-    title: 'Dot Net Tricks support chatbot',
-    image: {
-      src: 'trickle/assets/scene-support.webp',
-      width: 1024,
-      height: 768,
-      alt: 'Headset in front of a laptop and two potted plants on a wooden desk'
-    },
-    caption: 'AI-generated picture',
-    problem: 'Website visitors needed faster answers without adding to the support team’s load.',
-    system: 'This chatbot answers common questions in real time and passes on the ones that need a person.',
-    role: 'I designed the conversation workflow, the backend APIs, the response pipeline and the link to live support.',
-    tools: 'Azure AI, Azure OpenAI, Python, FastAPI and React',
-    flow: ['Website visitor', 'FastAPI', 'FAQ and support data', 'Azure OpenAI', 'Response or escalation'],
-    link: { href: 'https://schlorhat-ai-support-front.onrender.com/', label: 'Open the live chatbot' }
-  },
-  {
-    tag: 'Voice & Vision',
-    badge: 'State Top 75',
-    title: 'Uttarakhand tourism guide with voice and vision',
-    image: {
-      src: 'trickle/assets/scene-tourism.webp',
-      width: 1152,
-      height: 864,
-      alt: 'Stone hill temple above a misty valley with snow peaks behind it'
-    },
-    caption: 'AI-generated picture',
-    problem: 'Visitors need local guidance in a language they speak.',
-    system: 'This prototype recognises landmarks, takes spoken questions and plans an itinerary in Hindi, Garhwali, Kumaoni and English. It reached the top 75 in a state-level hackathon.',
-    role: 'I built the solution concept, the computer vision flow, the voice interaction and the pitch prototype.',
-    tools: 'Flask, React, OpenCV, speech AI, and the Gemini and OpenAI APIs',
-    flow: ['Voice or image', 'Landmark', 'GenAI planning', 'Regional language', 'Itinerary'],
-    link: { href: 'https://github.com/techyogeshchauhan/Uttarakhand-AI', label: 'View the tourism project' }
-  },
-  {
-    tag: 'Computer Vision',
-    title: 'Wildfire and smoke detection',
-    image: {
-      src: 'trickle/assets/wildfire-detection.webp',
-      width: 341,
-      height: 223,
-      alt: 'Grass fire with heavy smoke. Detection boxes mark the flames and the smoke.'
-    },
-    caption: 'Detection output. The boxes mark flames and smoke.',
-    problem: 'Finding a fire early cuts response time and damage.',
-    system: 'This system watches a camera feed for fire and smoke, using YOLO trained on the D-Fire dataset.',
-    role: 'I implemented the model pipeline, the detection flow and the real-time alert concept.',
-    tools: 'Python, YOLO and OpenCV',
-    flow: ['Camera feed', 'Video frames', 'YOLO model', 'Fire or smoke', 'Real-time warning'],
-    link: { href: 'https://github.com/techyogeshchauhan/wildfire-detection/tree/master', label: 'View the code' }
-  },
-  {
-    tag: 'Machine Learning',
-    title: 'Crop recommendation from soil and weather data',
-    image: {
-      src: 'trickle/assets/scene-crop.webp',
-      width: 1024,
-      height: 683,
-      alt: 'Green terraced fields and yellow mustard flowers above dark tilled soil'
-    },
-    caption: 'AI-generated picture',
-    problem: 'Farmers need crop choices backed by local conditions.',
-    system: 'This model recommends a crop from soil and climate measurements.',
-    role: 'I handled preprocessing, training, evaluation and the recommendation logic.',
-    tools: 'Python, scikit-learn and Pandas',
-    flow: ['Soil and weather data', 'Preprocessing', 'Trained model', 'Crop', 'Decision support'],
-    link: { href: 'https://github.com/techyogeshchauhan/Crop-Recommendation-System-using-Machine-Learning', label: 'View the code' }
   }
 ];
+
+const kumbhHelp = {
+  tag: 'Mobile App',
+  title: 'Kumbh Help · Mobile app and control room',
+  role: 'Kumbh Help pairs a mobile assistance app with a React dashboard for control room staff.',
+  system: 'Staff can manage help centres and entrance locations and coordinate teams from the dashboard.',
+  link: { href: 'https://github.com/techyogeshchauhan/Kumbh', label: 'View Kumbh Help on GitHub' }
+};
 
 function splitTools(toolsText) {
   return toolsText
@@ -254,13 +201,15 @@ function Project({ project, open }) {
 
 function Projects() {
   return (
-    <div id="work" data-name="projects" data-file="components/Projects.js">
-      <section aria-labelledby="selected-title">
+    <div id="work" className="project-sections" data-name="projects" data-file="components/Projects.js">
+      <SrhuProjects />
+
+      <section id="ai" aria-labelledby="selected-title">
         <SectionHead
           id="selected-title"
-          index="03"
-          title="Selected research and projects"
-          subtitle="Featured vision, multimodal and retrieval case studies"
+          index="02"
+          title="AI and research projects"
+          subtitle="Computer vision, multimodal AI, retrieval and education"
         />
         <div className="card-stack">
           {selectedProjects.map((project, index) => (
@@ -269,12 +218,12 @@ function Projects() {
         </div>
       </section>
 
-      <section aria-labelledby="other-title" style={{ marginTop: '3.25rem' }}>
+      <section id="engineering" aria-labelledby="other-title">
         <SectionHead
           id="other-title"
-          index="04"
-          title="Other projects and engineering work"
-          subtitle="Hackathon systems, GIS tools and production web platforms"
+          index="03"
+          title="Engineering projects"
+          subtitle="Alumni engagement, smart meter mapping and energy trading"
         />
         <div className="card-stack">
           {otherProjects.map((project) => (
@@ -283,7 +232,10 @@ function Projects() {
         </div>
       </section>
 
-      <ProjectArchive />
+      <section id="mobile" aria-labelledby="mobile-title">
+        <SectionHead id="mobile-title" index="04" title="Mobile apps" />
+        <Project project={kumbhHelp} open />
+      </section>
     </div>
   );
 }

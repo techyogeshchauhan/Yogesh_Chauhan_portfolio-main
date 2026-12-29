@@ -1,16 +1,16 @@
 const bentoHighlights = [
   {
-    label: 'Current Lab · CAIR, SRHU',
-    metric: '10 Systems',
+    label: 'Web Platforms · CAIR, SRHU',
+    metric: 'AstroWala',
     accent: true,
-    desc: 'Assistive speech AI, retinal imaging, clinical workflows and university platforms.',
+    desc: 'AstroWala.com and AstroWala.world for products, courses and consultations.',
     href: '#srhu'
   },
   {
     label: 'Computer Vision Fieldwork',
-    metric: '97% Accuracy',
+    metric: '97% reported accuracy',
     desc: 'YOLOv8 terminal seal detector validated on field electricity meter photos.',
-    href: '#work'
+    href: '#ai'
   },
   {
     label: 'AI Impact Summit 2026',
@@ -29,7 +29,7 @@ const bentoHighlights = [
 const interests = [
   {
     title: 'Speech and assistive technology',
-    text: 'How can an offline recogniser tell when a speaker has finished without cutting off quiet consonants? I explore this with Hindi, Hinglish and English speech in Vaani AI.'
+    text: 'How can an offline recogniser tell when a speaker has finished without cutting off quiet consonants in Hindi, Hinglish or English?'
   },
   {
     title: 'Interpretable medical imaging',
@@ -45,7 +45,7 @@ const interests = [
   },
   {
     title: 'Computer vision in the field',
-    text: 'Detectors that work on real photos and camera feeds, from electricity meter seals to wildfire smoke.'
+    text: 'How changes in lighting and camera angle affect the detection of electricity meter seals in field photos.'
   },
   {
     title: 'AI-driven education',
@@ -72,9 +72,12 @@ function Intro() {
             computer vision and software for clinicians, researchers and educators.
           </p>
           <p>
-            At SRHU, I’ve worked on an offline speaking aid for people who use an electrolarynx
-            and a tool for comparing retinal images. My <a href="#work">earlier work</a> includes
-            a meter seal detector that achieved <strong>97% accuracy</strong> and AlumniSync,
+            At SRHU, I work on three healthcare tools. Vaani AI is an offline Android speaking aid
+            for people who use an electrolarynx. RetinaAI is a research prototype that checks retinal
+            image quality, grades images into five classes and shows which areas the model looked at.
+            STW Neo helps digitise six neonatal workflows, with offline search that highlights the
+            matching passage in the source PDF. My <a href="#ai">earlier work</a> includes a meter
+            seal detector with <strong>97% reported accuracy</strong> on field photos, and AlumniSync,
             which won <strong>first place</strong> at a university hackathon.
           </p>
           <p>
@@ -105,7 +108,7 @@ function Interests() {
     <section id="interests" aria-labelledby="interests-title" data-name="interests" data-file="components/Intro.js">
       <SectionHead
         id="interests-title"
-        index="01"
+        index="05"
         title="Research interests"
         subtitle="Core directions guiding current prototypes and PhD preparation"
       />

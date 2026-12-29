@@ -7,12 +7,10 @@ const jobs = [
     current: true,
     summary: 'I work on applied AI and software development across assistive technology, healthcare and university services.',
     points: [
-      'Contribute to offline speech recognition and synthesis for Vaani AI, and image quality checks, retinal grading and model interpretation for RetinaAI.',
-      'Help translate neonatal treatment workflows into interactive assessments and searchable reference material in STW Neo.',
-      'Develop tools for faculty research reporting, event approvals and conference operations in Campus Capture and CONE.',
-      'Contribute to Vedam’s bilingual research library, the SANYOD and AstroWala learning platforms and a district reporting portal for the Juvenile Justice Commission.'
+      'Contribute to the product pages, service catalogue and consultation booking experience on AstroWala.com.',
+      'Work on AstroWala.world, where learners can find courses and webinars and access their accounts.'
     ],
-    link: { href: '#srhu', label: 'Explore my SRHU projects' }
+    link: { href: '#srhu', label: 'Explore the AstroWala platforms' }
   },
   {
     title: 'Lecturer, Computer Science and Engineering',
@@ -26,8 +24,8 @@ const jobs = [
     ]
   },
   {
-    title: 'Software Developer Intern',
-    place: 'Assetplus Consulting, Noida (remote)',
+    title: 'Junior Software Engineer (Internship)',
+    place: 'Assetplus Consulting, Noida (Hybrid)',
     period: 'February to July 2026',
     summary: 'Worked on GIS mapping, power outage analytics and peer-to-peer energy trading platforms, using Python, Flask, PHP, MySQL and JavaScript.',
     points: [
@@ -37,8 +35,8 @@ const jobs = [
   },
   {
     title: 'Data Science Intern',
-    place: 'Dot Net Tricks Innovation',
-    period: 'June to August 2025',
+    place: 'Dot Net Tricks Innovation (ScholarHat)',
+    period: 'Jun 2025 to Jul 2025',
     summary: 'Built the GenAI support chatbot for the company website and connected it to live support.',
     points: [
       'Automated customer queries in real time with Azure AI, Python and FastAPI.',
@@ -51,14 +49,14 @@ const jobs = [
     period: 'April to May 2025',
     summary: 'Built the YOLOv8 inspection system for electricity meter seals.',
     points: [
-      'Reached 97% accuracy and validated the model under varied field conditions with OpenCV.',
+      'Reached 97% reported accuracy and validated the model under varied field conditions with OpenCV.',
       'Prepared detection outputs for inspection logging and operational review.'
     ]
   },
   {
-    title: 'Research Intern',
+    title: 'Artificial Intelligence Intern',
     place: 'Centre for Artificial Intelligence and Research (CAIR), DSVV',
-    period: 'November to December 2024',
+    period: 'Dec 2024 to Jan 2025',
     summary: 'Carried out AI research and taught practical AI sessions for MCA and B.Tech. students.',
     points: [
       'Developed the multimodal RAG chat system and the CNN-based lip reading model.'
@@ -74,15 +72,15 @@ const jobs = [
 
 const degrees = [
   {
-    title: 'Master of Computer Application, Data Science',
+    title: 'Master of Computer Applications, Data Science',
     place: 'Dev Sanskriti Vishwavidyalaya, Haridwar',
-    period: 'July 2024 to June 2026',
+    period: 'Jul 2024 to Mar 2026',
     grade: 'CGPA 8.85 out of 10'
   },
   {
     title: 'Bachelor of Science, Information Technology',
     place: 'Dev Sanskriti Vishwavidyalaya, Haridwar',
-    period: 'July 2020 to June 2023',
+    period: 'Aug 2020 to Jul 2023',
     grade: 'CGPA 7.26 out of 10'
   }
 ];

@@ -47,9 +47,8 @@ function App() {
         <Sidebar />
         <main id="main" tabIndex="-1">
           <Intro />
-          <Interests />
-          <SrhuProjects />
           <Projects />
+          <Interests />
           <Research />
           <Internship />
           <Education />
