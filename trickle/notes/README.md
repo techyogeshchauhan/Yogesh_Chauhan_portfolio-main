@@ -59,8 +59,11 @@ Content sits in arrays at the top of each file in `components/`.
 - `portrait.webp` (from `yogu2.png`)
 - `astrowala.jpg` shows the AstroWala.com website.
 - `meter-seal-detection.webp` (from `meeter.jpg`)
-- `scene-rag.webp` and `scene-solar.webp` are labelled as AI-generated illustrations.
-- `art-mindcare.svg`, `art-lipreading.svg`: drawn illustrations of how those projects work
+- `multimodal-rag.png` is an enhanced version of the diagram by @bhavishya-pandit. Set `image.fullSizeLabel` to add a link that opens the original image in a new tab.
+- `scene-solar.webp` is labelled as an AI-generated illustration.
+- `mindcare-workflow.png` shows an example of transcript analysis in the MindCare AI card.
+- `lip-reading-chart.png` shows 32 mouth positions for the lip reading project.
+- `smart-meter-outages.png` is an example US outage map for the smart meter project.
 - `favicon.svg`, `og-card.png`
 - `Yogesh_Chauhan_Resume.pdf`: `resume.html` printed to PDF
 

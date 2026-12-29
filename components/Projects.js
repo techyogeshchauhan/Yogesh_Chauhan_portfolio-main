@@ -27,12 +27,13 @@ const selectedProjects = [
     badge: 'Multimodal',
     title: 'Multimodal RAG chatbot for documents and images',
     image: {
-      src: 'trickle/assets/scene-rag.webp',
-      width: 1024,
-      height: 768,
-      alt: 'Stacks of paper and landscape photographs sorted on a dark table with two magnifying glasses'
+      src: 'trickle/assets/multimodal-rag.png',
+      width: 1402,
+      height: 1122,
+      fullSizeLabel: 'View full-size diagram',
+      alt: 'Multimodal RAG indexes text and image embeddings, then retrieves matches for a query and sends them to a multimodal language model to generate an answer.'
     },
-    caption: 'AI-generated picture',
+    caption: 'Adapted from @bhavishya-pandit',
     problem: 'Chatbots lose context when a question spans documents and images.',
     system: 'This one reads both, retrieves the closest matches and answers from what it found.',
     role: 'I implemented the retrieval, backend integration, prompt orchestration and response grounding.',
@@ -45,12 +46,13 @@ const selectedProjects = [
     badge: 'DAIC-WOZ',
     title: 'MindCare AI: depression detection from audio, video and text',
     image: {
-      src: 'trickle/assets/art-mindcare.svg',
-      width: 1280,
-      height: 720,
-      alt: 'Three signals, for audio, video and text, meeting in one model'
+      src: 'trickle/assets/mindcare-workflow.png',
+      width: 1983,
+      height: 793,
+      fullSizeLabel: 'View full-size diagram',
+      alt: 'Interview audio is transcribed, then analysed using either a zero-shot language model or a trained deep learning model to estimate depression severity.'
     },
-    caption: 'Illustration of the approach',
+    caption: 'Example workflow for analysing interview transcripts. MindCare AI also uses audio and video.',
     problem: 'Signs of depression show up in facial expression, tone of voice and wording at the same time.',
     system: 'MindCare AI combines all three in an ensemble classifier trained on the DAIC-WOZ dataset.',
     role: 'I led model development, dataset integration and the Flask backend.',
@@ -62,12 +64,13 @@ const selectedProjects = [
     badge: 'Auto-AVSR Inspired',
     title: 'Lip reading without audio',
     image: {
-      src: 'trickle/assets/art-lipreading.svg',
-      width: 1200,
-      height: 800,
-      alt: 'A mouth outlined with tracked points inside a detection box, over a flat sound wave'
+      src: 'trickle/assets/lip-reading-chart.png',
+      width: 495,
+      height: 618,
+      fullSizeLabel: 'View full-size chart',
+      alt: 'A grid of 32 mouth positions labelled by speech sound, including similar closed-lip shapes for b, m and p.'
     },
-    caption: 'Illustration of the approach',
+    caption: 'Mouth shapes for different speech sounds.',
     problem: 'Speech recognition fails where there is noise or no sound at all.',
     system: 'This research prototype predicts text from video of the mouth, using a CNN and temporal modelling inspired by Auto-AVSR.',
     role: 'I explored the model architecture, preprocessing and inference workflow.',
@@ -98,6 +101,14 @@ const otherProjects = [
   {
     tag: 'GIS & Analytics',
     title: 'Smart meter mapping and power outage analysis',
+    image: {
+      src: 'trickle/assets/smart-meter-outages.png',
+      width: 570,
+      height: 350,
+      fullSizeLabel: 'View full-size map',
+      alt: 'US map showing the share of customers without power by area, from green for 0–10% to dark red for 90–100%.'
+    },
+    caption: 'Example US outage map showing the percentage of customers without power.',
     role: 'At Assetplus Consulting, I worked on smart meter analytics and GIS mapping, documented the APC GIS Portal and reviewed how the GESCOM peer-to-peer energy trading platform processes transactions.',
     system: 'The mapping application reads meter, distribution transformer and feeder records from separate Excel sheets. It uses their coordinates and network identifiers to place them on a map for inspection.',
     tools: 'Python, Flask, Excel and GIS',
@@ -144,23 +155,33 @@ function splitTools(toolsText) {
     .filter(Boolean);
 }
 
+function ProjectPicture({ image, caption }) {
+  const picture = (
+    <img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy" />
+  );
+
+  return (
+    <figure
+      className={image.fullSizeLabel ? 'project-picture project-diagram' : 'project-picture'}
+      style={image.fullSizeLabel ? { maxWidth: image.width } : undefined}
+    >
+      {image.fullSizeLabel ? (
+        <ExternalLink href={image.src}>
+          {picture}
+          <span>{image.fullSizeLabel} <Icon name="external" /></span>
+        </ExternalLink>
+      ) : picture}
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
 function Project({ project, open }) {
   const toolItems = project.tools ? splitTools(project.tools) : [];
 
   return (
     <Fold title={project.title} tag={project.tag} badge={project.badge} open={open}>
-      {project.image && (
-        <figure className="project-picture">
-          <img
-            src={project.image.src}
-            width={project.image.width}
-            height={project.image.height}
-            alt={project.image.alt}
-            loading="lazy"
-          />
-          <figcaption>{project.caption}</figcaption>
-        </figure>
-      )}
+      {project.image && <ProjectPicture image={project.image} caption={project.caption} />}
       {project.problem ? (
         <>
           <p>{project.problem} {project.system}</p>
